@@ -18,6 +18,7 @@ npm run build:single # celá aplikace v jednom index.html (dist-single/)
   ve formulářích přidá tlačítko **Vyplnit ukázkově**.
 - **Model procesu** (v navigaci): BPMN diagramy AS-IS a TO-BE a DMN tabulka, načtené přímo ze souborů
   ve složce `src/models/`. Diagramy jdou posouvat a přibližovat, sbalené podprocesy se dají otevřít.
+- **Prezentace** (ikona v horní liště): stáhne prezentaci k obhajobě `src/assets/Realizace_frontendu_obhajoba.pptx`.
 - **Simulace** (ikona baňky): posun času pro urgenci (F5), shoda backendu s API kontraktem (F24/F25),
   obnovení dat.
 

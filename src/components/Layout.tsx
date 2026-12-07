@@ -7,6 +7,8 @@ import {
 import ScienceIcon from '@mui/icons-material/Science'
 import AccountTreeIcon from '@mui/icons-material/AccountTree'
 import ExploreIcon from '@mui/icons-material/Explore'
+import SlideshowIcon from '@mui/icons-material/Slideshow'
+import { downloadPresentation } from './download'
 import GuidePanel from '../guide/GuidePanel'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { ROLE_LABEL } from '../data/content'
@@ -41,6 +43,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   const navigate = useNavigate()
   const [simOpen, setSimOpen] = useState(false)
   const guide = useGuide()
+  const notify = useNotify()
   const nav = NAV[user.role] ?? NAV.internal
   const isClient = user.role === 'client'
 
@@ -92,6 +95,14 @@ export default function Layout({ children }: { children: ReactNode }) {
             sx={{ bgcolor: guide.enabled ? 'rgba(255,255,255,0.22)' : 'transparent' }}>
             Průvodce
           </Button>
+          <Tooltip title="Stáhnout prezentaci k obhajobě (PPTX)">
+            <IconButton color="inherit" aria-label="Stáhnout prezentaci" onClick={async () => {
+              const err = await downloadPresentation()
+              if (err) notify(err, 'info')
+            }}>
+              <SlideshowIcon />
+            </IconButton>
+          </Tooltip>
           <Tooltip title="Simulace (čas, externí systémy)">
             <IconButton color="inherit" onClick={() => setSimOpen(true)} aria-label="Simulace">
               <ScienceIcon />
