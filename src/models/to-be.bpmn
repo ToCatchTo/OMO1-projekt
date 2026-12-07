@@ -1,0 +1,1996 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" id="Definitions_Frontend_ToBe" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.33.1">
+  <bpmn:collaboration id="Collaboration_1">
+    <bpmn:participant id="Client" name="Client" />
+    <bpmn:participant id="Company" name="Website company" processRef="Process_Frontend_ToBe" />
+    <bpmn:messageFlow id="M1" name="Missing content request" sourceRef="tReqContent" targetRef="Client" />
+    <bpmn:messageFlow id="M2" name="Missing content  receive" sourceRef="Client" targetRef="tRecvContent" />
+    <bpmn:messageFlow id="M3" name="Reminder" sourceRef="sRemC" targetRef="Client" />
+    <bpmn:messageFlow id="M4" name="Preview published" sourceRef="sPublish" targetRef="Client" />
+    <bpmn:messageFlow id="M5" name="Client feedback" sourceRef="Client" targetRef="tRecvFeedback" />
+    <bpmn:messageFlow id="M6" name="Reminder" sourceRef="sRem1" targetRef="Client" />
+    <bpmn:messageFlow id="M7" name="Final version published" sourceRef="sPublishFinal" targetRef="Client" />
+    <bpmn:messageFlow id="M8" name="Client feedback" sourceRef="Client" targetRef="tRecvDecision" />
+    <bpmn:messageFlow id="M9" name="Reminder" sourceRef="sRem2" targetRef="Client" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_Frontend_ToBe" name="Frontend implementation of a web application (TO-BE)" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="Lane_TEST" name="Tester">
+        <bpmn:flowNodeRef>gwRetest</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gwJoinB</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gwBugs</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>tTest</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gwTest</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gwWho</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_BE" name="Backend Developer">
+        <bpmn:flowNodeRef>gwJoinF</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>tImplBE</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>tFixApi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gwApiOk</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>sContract</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gwApiM</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>tFixBE</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_DES" name="Graphic Designer">
+        <bpmn:flowNodeRef>tComplete</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_FE" name="Frontend Developer">
+        <bpmn:flowNodeRef>gwWhoF</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gwG3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>tApi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gwApiWork</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gwJoinC</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gwG2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>tFixFE</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gwRS</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>tCode</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>tRespSeo</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gwSplitC</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gwG1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gwStatic</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gwReady</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>sValidate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gwMV</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>tImplFE</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SP1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SP3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SP2</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_PM" name="Project Manager">
+        <bpmn:flowNodeRef>end</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>tHandOver</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>sJira2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gwFinalOk</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>sRem2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>sJira1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gwPreviewOk</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>eRem1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>sRem1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>tRecvFeedback</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>sPublish</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gwJoinA</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>tRecvContent</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>tReqContent</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gwSplitA</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>eRemC</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>sCheck</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gwContent</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gwContentM</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>sRemC</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>sPublishFinal</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>tRecvDecision</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>eRem2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>bTimer2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>bTimer1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>bTimerC</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:dataStoreReference id="DS_portal1" name="Client portal" dataStoreRef="Store_Portal" />
+    <bpmn:userTask id="tComplete" name="Complete missing handover items">
+      <bpmn:documentation>Start: list of missing design items from the validation.
+Done when: missing items are added to Figma and the checklist is updated.</bpmn:documentation>
+      <bpmn:incoming>F_gwReady_tComplete</bpmn:incoming>
+      <bpmn:outgoing>F_tComplete_gwMV</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:dataStoreReference id="DS_portal2" name="Client portal" dataStoreRef="Store_Portal" />
+    <bpmn:dataStoreReference id="DS_jira1" name="Jira" dataStoreRef="Store_Jira" />
+    <bpmn:dataStoreReference id="DS_swagger" name="Swagger (API contract)" dataStoreRef="Store_Swagger" />
+    <bpmn:dataStoreReference id="DS_jira4" name="Jira" dataStoreRef="Store_Jira" />
+    <bpmn:dataStoreReference id="DS_portal3" name="Client portal" dataStoreRef="Store_Portal" />
+    <bpmn:subProcess id="SP1" name="Verify static version report">
+      <bpmn:documentation>Collapsed sub-process (same for all development phases): automated checks in CI, Business Rule Task 'Determine review path' evaluating the DMN table (review-path.dmn) and, only when the DMN says so, a manual review by the graphic designer or the project manager.</bpmn:documentation>
+      <bpmn:incoming>F_tCode_SP1</bpmn:incoming>
+      <bpmn:outgoing>F_SP1_gwG1</bpmn:outgoing>
+      <bpmn:property id="P_SP1" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="DIA_SP1_DO_static">
+        <bpmn:sourceRef>DO_static</bpmn:sourceRef>
+        <bpmn:targetRef>P_SP1</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:startEvent id="SP1_start" name="Report submitted">
+        <bpmn:outgoing>F_SP1_start_SP1_sChecks</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:serviceTask id="SP1_sChecks" name="Run automated checks">
+        <bpmn:documentation>CI pipeline: required report fields, preview deployed, all design pages present, screenshots on breakpoints 360/768/1024/1440 px, Lighthouse SEO &gt;= 90, broken links, automated tests.
+Output: checks passed (yes/no).</bpmn:documentation>
+        <bpmn:incoming>F_SP1_start_SP1_sChecks</bpmn:incoming>
+        <bpmn:outgoing>F_SP1_sChecks_SP1_bRule</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:businessRuleTask id="SP1_bRule" name="Determine review path" implementation="##unspecified" camunda:decisionRef="determineReviewPath">
+        <bpmn:documentation>Evaluates DMN decision 'Determine review path' (file review-path.dmn, decision id determineReviewPath, hit policy UNIQUE). Inputs: automated checks passed, scope change requested, deviation from design declared. Outputs: review path, reviewer.</bpmn:documentation>
+        <bpmn:incoming>F_SP1_sChecks_SP1_bRule</bpmn:incoming>
+        <bpmn:outgoing>F_SP1_bRule_SP1_gwPath</bpmn:outgoing>
+      </bpmn:businessRuleTask>
+      <bpmn:exclusiveGateway id="SP1_gwPath" name="Review path?">
+        <bpmn:incoming>F_SP1_bRule_SP1_gwPath</bpmn:incoming>
+        <bpmn:outgoing>F_SP1_gwPath_SP1_gwPassM</bpmn:outgoing>
+        <bpmn:outgoing>F_SP1_gwPath_SP1_tReview</bpmn:outgoing>
+        <bpmn:outgoing>F_SP1_gwPath_SP1_gwFailM</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:userTask id="SP1_tReview" name="Review report (assigned reviewer)">
+        <bpmn:documentation>Reviewer from the DMN table: graphic designer for declared deviations from design, project manager for scope changes.
+Done when: report accepted, or returned with a written reason.</bpmn:documentation>
+        <bpmn:incoming>F_SP1_gwPath_SP1_tReview</bpmn:incoming>
+        <bpmn:outgoing>F_SP1_tReview_SP1_gwRevOk</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:exclusiveGateway id="SP1_gwRevOk" name="Report accepted?">
+        <bpmn:incoming>F_SP1_tReview_SP1_gwRevOk</bpmn:incoming>
+        <bpmn:outgoing>F_SP1_gwRevOk_SP1_gwPassM</bpmn:outgoing>
+        <bpmn:outgoing>F_SP1_gwRevOk_SP1_gwFailM</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:exclusiveGateway id="SP1_gwPassM" name="Report verification passing">
+        <bpmn:incoming>F_SP1_gwPath_SP1_gwPassM</bpmn:incoming>
+        <bpmn:incoming>F_SP1_gwRevOk_SP1_gwPassM</bpmn:incoming>
+        <bpmn:outgoing>F_SP1_gwPassM_SP1_ePass</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:endEvent id="SP1_ePass" name="Report verification passed">
+        <bpmn:incoming>F_SP1_gwPassM_SP1_ePass</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:exclusiveGateway id="SP1_gwFailM" name="Report verification failing">
+        <bpmn:incoming>F_SP1_gwPath_SP1_gwFailM</bpmn:incoming>
+        <bpmn:incoming>F_SP1_gwRevOk_SP1_gwFailM</bpmn:incoming>
+        <bpmn:outgoing>F_SP1_gwFailM_SP1_eFail</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:endEvent id="SP1_eFail" name="Report verification failed">
+        <bpmn:incoming>F_SP1_gwFailM_SP1_eFail</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="F_SP1_start_SP1_sChecks" sourceRef="SP1_start" targetRef="SP1_sChecks" />
+      <bpmn:sequenceFlow id="F_SP1_sChecks_SP1_bRule" sourceRef="SP1_sChecks" targetRef="SP1_bRule" />
+      <bpmn:sequenceFlow id="F_SP1_bRule_SP1_gwPath" sourceRef="SP1_bRule" targetRef="SP1_gwPath" />
+      <bpmn:sequenceFlow id="F_SP1_gwPath_SP1_gwPassM" name="Auto-accept" sourceRef="SP1_gwPath" targetRef="SP1_gwPassM" />
+      <bpmn:sequenceFlow id="F_SP1_gwPath_SP1_tReview" name="Manual review" sourceRef="SP1_gwPath" targetRef="SP1_tReview" />
+      <bpmn:sequenceFlow id="F_SP1_gwPath_SP1_gwFailM" name="Return to developer" sourceRef="SP1_gwPath" targetRef="SP1_gwFailM" />
+      <bpmn:sequenceFlow id="F_SP1_tReview_SP1_gwRevOk" sourceRef="SP1_tReview" targetRef="SP1_gwRevOk" />
+      <bpmn:sequenceFlow id="F_SP1_gwRevOk_SP1_gwPassM" name="Yes" sourceRef="SP1_gwRevOk" targetRef="SP1_gwPassM" />
+      <bpmn:sequenceFlow id="F_SP1_gwRevOk_SP1_gwFailM" name="No" sourceRef="SP1_gwRevOk" targetRef="SP1_gwFailM" />
+      <bpmn:sequenceFlow id="F_SP1_gwPassM_SP1_ePass" sourceRef="SP1_gwPassM" targetRef="SP1_ePass" />
+      <bpmn:sequenceFlow id="F_SP1_gwFailM_SP1_eFail" sourceRef="SP1_gwFailM" targetRef="SP1_eFail" />
+    </bpmn:subProcess>
+    <bpmn:dataStoreReference id="DS_jira3" name="Jira" dataStoreRef="Store_Jira" />
+    <bpmn:dataStoreReference id="DS_figma2" name="Figma" dataStoreRef="Store_Figma" />
+    <bpmn:dataObjectReference id="DO_api" name="API connection report [submitted]" dataObjectRef="DO_api_obj">
+      <bpmn:documentation>Form: endpoints and their status, forms connected, loading and error states, declared deviations.</bpmn:documentation>
+    </bpmn:dataObjectReference>
+    <bpmn:dataObject id="DO_api_obj" />
+    <bpmn:dataObjectReference id="DO_rs" name="Responsivity and SEO report [submitted]" dataObjectRef="DO_rs_obj">
+      <bpmn:documentation>Form: breakpoints covered, pages with meta tags, sitemap and robots.txt, declared deviations.</bpmn:documentation>
+    </bpmn:dataObjectReference>
+    <bpmn:dataObject id="DO_rs_obj" />
+    <bpmn:endEvent id="end" name="Frontend handed over for deployment">
+      <bpmn:incoming>F_tHandOver_end</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="tHandOver" name="Hand over to deployment">
+      <bpmn:documentation>Done when: repository link, approved version and the report verification results are passed to the deployment team.</bpmn:documentation>
+      <bpmn:incoming>F_gwFinalOk_tHandOver</bpmn:incoming>
+      <bpmn:outgoing>F_tHandOver_end</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:inclusiveGateway id="gwJoinF" name="All change requests implemented">
+      <bpmn:incoming>F_tImplBE_gwJoinF</bpmn:incoming>
+      <bpmn:incoming>F_tImplFE_gwJoinF</bpmn:incoming>
+      <bpmn:outgoing>F_gwJoinF_gwRetest</bpmn:outgoing>
+    </bpmn:inclusiveGateway>
+    <bpmn:userTask id="tImplBE" name="Implement backend change requests">
+      <bpmn:documentation>Done when: all backend Jira tasks from the final comments are resolved.</bpmn:documentation>
+      <bpmn:incoming>F_gwWhoF_tImplBE</bpmn:incoming>
+      <bpmn:outgoing>F_tImplBE_gwJoinF</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:inclusiveGateway id="gwWhoF" name="Which components need changes?">
+      <bpmn:incoming>F_sJira2_gwWhoF</bpmn:incoming>
+      <bpmn:outgoing>F_gwWhoF_tImplBE</bpmn:outgoing>
+      <bpmn:outgoing>F_gwWhoF_tImplFE</bpmn:outgoing>
+    </bpmn:inclusiveGateway>
+    <bpmn:serviceTask id="sJira2" name="Create Jira tasks from client comments">
+      <bpmn:documentation>Automatic: every portal comment becomes a Jira task with the affected component (frontend / backend).</bpmn:documentation>
+      <bpmn:incoming>F_gwFinalOk_sJira2</bpmn:incoming>
+      <bpmn:outgoing>F_sJira2_gwWhoF</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_sJira2_DS_jira2">
+        <bpmn:targetRef>DS_jira2</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="gwFinalOk" name="Final version approved?">
+      <bpmn:incoming>F_tRecvDecision_gwFinalOk</bpmn:incoming>
+      <bpmn:outgoing>F_gwFinalOk_tHandOver</bpmn:outgoing>
+      <bpmn:outgoing>F_gwFinalOk_sJira2</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="sRem2" name="Send automatic reminder">
+      <bpmn:documentation>Automatic e-mail from the portal; waiting for the decision continues.</bpmn:documentation>
+      <bpmn:incoming>F_bTimer2_sRem2</bpmn:incoming>
+      <bpmn:outgoing>F_sRem2_eRem2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="gwRetest" name="Changes ready for retest">
+      <bpmn:incoming>F_gwJoinF_gwRetest</bpmn:incoming>
+      <bpmn:incoming>F_gwJoinB_gwRetest</bpmn:incoming>
+      <bpmn:outgoing>F_gwRetest_gwTest</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:inclusiveGateway id="gwJoinB" name="All assigned bugs fixed">
+      <bpmn:incoming>F_tFixBE_gwJoinB</bpmn:incoming>
+      <bpmn:incoming>F_tFixFE_gwJoinB</bpmn:incoming>
+      <bpmn:outgoing>F_gwJoinB_gwRetest</bpmn:outgoing>
+    </bpmn:inclusiveGateway>
+    <bpmn:exclusiveGateway id="gwBugs" name="Bugs found?">
+      <bpmn:incoming>F_tTest_gwBugs</bpmn:incoming>
+      <bpmn:outgoing>F_gwBugs_sPublishFinal</bpmn:outgoing>
+      <bpmn:outgoing>F_gwBugs_gwWho</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="tTest" name="Test website and log bugs by component">
+      <bpmn:documentation>Work: run all test scenarios on the target browsers and devices; every bug is logged in Jira with the component (frontend / backend), steps to reproduce, expected and actual result.
+Done when: all scenarios are executed.</bpmn:documentation>
+      <bpmn:incoming>F_gwTest_tTest</bpmn:incoming>
+      <bpmn:outgoing>F_tTest_gwBugs</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_tTest_DS_jira3">
+        <bpmn:targetRef>DS_jira3</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="gwTest" name="Version to test">
+      <bpmn:incoming>F_gwRetest_gwTest</bpmn:incoming>
+      <bpmn:incoming>F_gwG3_gwTest</bpmn:incoming>
+      <bpmn:outgoing>F_gwTest_tTest</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gwG3" name="Report passed?">
+      <bpmn:incoming>F_SP3_gwG3</bpmn:incoming>
+      <bpmn:outgoing>F_gwG3_gwTest</bpmn:outgoing>
+      <bpmn:outgoing>F_gwG3_gwApiWork</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:subProcess id="SP3" name="Verify API connection report">
+      <bpmn:documentation>Collapsed sub-process (same for all development phases): automated checks in CI, Business Rule Task 'Determine review path' evaluating the DMN table (review-path.dmn) and, only when the DMN says so, a manual review by the graphic designer or the project manager.</bpmn:documentation>
+      <bpmn:incoming>F_tApi_SP3</bpmn:incoming>
+      <bpmn:outgoing>F_SP3_gwG3</bpmn:outgoing>
+      <bpmn:property id="P_SP3" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="DIA_SP3_DO_api">
+        <bpmn:sourceRef>DO_api</bpmn:sourceRef>
+        <bpmn:targetRef>P_SP3</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:startEvent id="SP3_start" name="Report submitted">
+        <bpmn:outgoing>F_SP3_start_SP3_sChecks</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:serviceTask id="SP3_sChecks" name="Run automated checks">
+        <bpmn:documentation>CI pipeline: required report fields, preview deployed, all design pages present, screenshots on breakpoints 360/768/1024/1440 px, Lighthouse SEO &gt;= 90, broken links, automated tests.
+Output: checks passed (yes/no).</bpmn:documentation>
+        <bpmn:incoming>F_SP3_start_SP3_sChecks</bpmn:incoming>
+        <bpmn:outgoing>F_SP3_sChecks_SP3_bRule</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:businessRuleTask id="SP3_bRule" name="Determine review path" implementation="##unspecified" camunda:decisionRef="determineReviewPath">
+        <bpmn:documentation>Evaluates DMN decision 'Determine review path' (file review-path.dmn, decision id determineReviewPath, hit policy UNIQUE). Inputs: automated checks passed, scope change requested, deviation from design declared. Outputs: review path, reviewer.</bpmn:documentation>
+        <bpmn:incoming>F_SP3_sChecks_SP3_bRule</bpmn:incoming>
+        <bpmn:outgoing>F_SP3_bRule_SP3_gwPath</bpmn:outgoing>
+      </bpmn:businessRuleTask>
+      <bpmn:exclusiveGateway id="SP3_gwPath" name="Review path?">
+        <bpmn:incoming>F_SP3_bRule_SP3_gwPath</bpmn:incoming>
+        <bpmn:outgoing>F_SP3_gwPath_SP3_gwPassM</bpmn:outgoing>
+        <bpmn:outgoing>F_SP3_gwPath_SP3_tReview</bpmn:outgoing>
+        <bpmn:outgoing>F_SP3_gwPath_SP3_gwFailM</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:userTask id="SP3_tReview" name="Review report (assigned reviewer)">
+        <bpmn:documentation>Reviewer from the DMN table: graphic designer for declared deviations from design, project manager for scope changes.
+Done when: report accepted, or returned with a written reason.</bpmn:documentation>
+        <bpmn:incoming>F_SP3_gwPath_SP3_tReview</bpmn:incoming>
+        <bpmn:outgoing>F_SP3_tReview_SP3_gwRevOk</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:exclusiveGateway id="SP3_gwRevOk" name="Report accepted?">
+        <bpmn:incoming>F_SP3_tReview_SP3_gwRevOk</bpmn:incoming>
+        <bpmn:outgoing>F_SP3_gwRevOk_SP3_gwPassM</bpmn:outgoing>
+        <bpmn:outgoing>F_SP3_gwRevOk_SP3_gwFailM</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:exclusiveGateway id="SP3_gwPassM" name="Report verification passing">
+        <bpmn:incoming>F_SP3_gwPath_SP3_gwPassM</bpmn:incoming>
+        <bpmn:incoming>F_SP3_gwRevOk_SP3_gwPassM</bpmn:incoming>
+        <bpmn:outgoing>F_SP3_gwPassM_SP3_ePass</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:endEvent id="SP3_ePass" name="Report verification passed">
+        <bpmn:incoming>F_SP3_gwPassM_SP3_ePass</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:exclusiveGateway id="SP3_gwFailM" name="Report verification failing">
+        <bpmn:incoming>F_SP3_gwPath_SP3_gwFailM</bpmn:incoming>
+        <bpmn:incoming>F_SP3_gwRevOk_SP3_gwFailM</bpmn:incoming>
+        <bpmn:outgoing>F_SP3_gwFailM_SP3_eFail</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:endEvent id="SP3_eFail" name="Report verification failed">
+        <bpmn:incoming>F_SP3_gwFailM_SP3_eFail</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="F_SP3_start_SP3_sChecks" sourceRef="SP3_start" targetRef="SP3_sChecks" />
+      <bpmn:sequenceFlow id="F_SP3_sChecks_SP3_bRule" sourceRef="SP3_sChecks" targetRef="SP3_bRule" />
+      <bpmn:sequenceFlow id="F_SP3_bRule_SP3_gwPath" sourceRef="SP3_bRule" targetRef="SP3_gwPath" />
+      <bpmn:sequenceFlow id="F_SP3_gwPath_SP3_gwPassM" name="Auto-accept" sourceRef="SP3_gwPath" targetRef="SP3_gwPassM" />
+      <bpmn:sequenceFlow id="F_SP3_gwPath_SP3_tReview" name="Manual review" sourceRef="SP3_gwPath" targetRef="SP3_tReview" />
+      <bpmn:sequenceFlow id="F_SP3_gwPath_SP3_gwFailM" name="Return to developer" sourceRef="SP3_gwPath" targetRef="SP3_gwFailM" />
+      <bpmn:sequenceFlow id="F_SP3_tReview_SP3_gwRevOk" sourceRef="SP3_tReview" targetRef="SP3_gwRevOk" />
+      <bpmn:sequenceFlow id="F_SP3_gwRevOk_SP3_gwPassM" name="Yes" sourceRef="SP3_gwRevOk" targetRef="SP3_gwPassM" />
+      <bpmn:sequenceFlow id="F_SP3_gwRevOk_SP3_gwFailM" name="No" sourceRef="SP3_gwRevOk" targetRef="SP3_gwFailM" />
+      <bpmn:sequenceFlow id="F_SP3_gwPassM_SP3_ePass" sourceRef="SP3_gwPassM" targetRef="SP3_ePass" />
+      <bpmn:sequenceFlow id="F_SP3_gwFailM_SP3_eFail" sourceRef="SP3_gwFailM" targetRef="SP3_eFail" />
+    </bpmn:subProcess>
+    <bpmn:userTask id="tApi" name="Connect frontend to API and submit report">
+      <bpmn:documentation>Work: replace mock data with API calls, connect forms, handle loading and error states.
+Done when: the API connection report is submitted.</bpmn:documentation>
+      <bpmn:incoming>F_gwApiWork_tApi</bpmn:incoming>
+      <bpmn:outgoing>F_tApi_SP3</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_tApi_DO_api">
+        <bpmn:targetRef>DO_api</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="gwApiWork" name="API connection to implement">
+      <bpmn:incoming>F_gwG3_gwApiWork</bpmn:incoming>
+      <bpmn:incoming>F_gwJoinC_gwApiWork</bpmn:incoming>
+      <bpmn:outgoing>F_gwApiWork_tApi</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:parallelGateway id="gwJoinC" name="Layout and API ready">
+      <bpmn:incoming>F_gwApiOk_gwJoinC</bpmn:incoming>
+      <bpmn:incoming>F_gwG2_gwJoinC</bpmn:incoming>
+      <bpmn:outgoing>F_gwJoinC_gwApiWork</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:userTask id="tFixApi" name="Fix or finish endpoints">
+      <bpmn:documentation>Start: list of failing endpoints from the contract tests.
+Done when: endpoints are fixed and Swagger is updated.</bpmn:documentation>
+      <bpmn:incoming>F_gwApiOk_tFixApi</bpmn:incoming>
+      <bpmn:outgoing>F_tFixApi_gwApiM</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="gwApiOk" name="API matches contract?">
+      <bpmn:incoming>F_sContract_gwApiOk</bpmn:incoming>
+      <bpmn:outgoing>F_gwApiOk_gwJoinC</bpmn:outgoing>
+      <bpmn:outgoing>F_gwApiOk_tFixApi</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="sContract" name="Run API contract tests">
+      <bpmn:documentation>Automatic tests compare every endpoint needed by the frontend with the Swagger contract.
+Done when: a test report with failing endpoints is created.</bpmn:documentation>
+      <bpmn:incoming>F_gwApiM_sContract</bpmn:incoming>
+      <bpmn:outgoing>F_sContract_gwApiOk</bpmn:outgoing>
+      <bpmn:property id="P_sContract" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="DIA_sContract_DS_swagger">
+        <bpmn:sourceRef>DS_swagger</bpmn:sourceRef>
+        <bpmn:targetRef>P_sContract</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="gwApiM" name="API to verify">
+      <bpmn:incoming>F_tFixApi_gwApiM</bpmn:incoming>
+      <bpmn:incoming>F_gwSplitC_gwApiM</bpmn:incoming>
+      <bpmn:outgoing>F_gwApiM_sContract</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gwG2" name="Report passed?">
+      <bpmn:incoming>F_SP2_gwG2</bpmn:incoming>
+      <bpmn:outgoing>F_gwG2_gwJoinC</bpmn:outgoing>
+      <bpmn:outgoing>F_gwG2_gwRS</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:subProcess id="SP2" name="Verify responsivity and SEO report">
+      <bpmn:documentation>Collapsed sub-process (same for all development phases): automated checks in CI, Business Rule Task 'Determine review path' evaluating the DMN table (review-path.dmn) and, only when the DMN says so, a manual review by the graphic designer or the project manager.</bpmn:documentation>
+      <bpmn:incoming>F_tRespSeo_SP2</bpmn:incoming>
+      <bpmn:outgoing>F_SP2_gwG2</bpmn:outgoing>
+      <bpmn:property id="P_SP2" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="DIA_SP2_DO_rs">
+        <bpmn:sourceRef>DO_rs</bpmn:sourceRef>
+        <bpmn:targetRef>P_SP2</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:startEvent id="SP2_start" name="Report submitted">
+        <bpmn:outgoing>F_SP2_start_SP2_sChecks</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:serviceTask id="SP2_sChecks" name="Run automated checks">
+        <bpmn:documentation>CI pipeline: required report fields, preview deployed, all design pages present, screenshots on breakpoints 360/768/1024/1440 px, Lighthouse SEO &gt;= 90, broken links, automated tests.
+Output: checks passed (yes/no).</bpmn:documentation>
+        <bpmn:incoming>F_SP2_start_SP2_sChecks</bpmn:incoming>
+        <bpmn:outgoing>F_SP2_sChecks_SP2_bRule</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:businessRuleTask id="SP2_bRule" name="Determine review path" implementation="##unspecified" camunda:decisionRef="determineReviewPath">
+        <bpmn:documentation>Evaluates DMN decision 'Determine review path' (file review-path.dmn, decision id determineReviewPath, hit policy UNIQUE). Inputs: automated checks passed, scope change requested, deviation from design declared. Outputs: review path, reviewer.</bpmn:documentation>
+        <bpmn:incoming>F_SP2_sChecks_SP2_bRule</bpmn:incoming>
+        <bpmn:outgoing>F_SP2_bRule_SP2_gwPath</bpmn:outgoing>
+      </bpmn:businessRuleTask>
+      <bpmn:exclusiveGateway id="SP2_gwPath" name="Review path?">
+        <bpmn:incoming>F_SP2_bRule_SP2_gwPath</bpmn:incoming>
+        <bpmn:outgoing>F_SP2_gwPath_SP2_gwPassM</bpmn:outgoing>
+        <bpmn:outgoing>F_SP2_gwPath_SP2_tReview</bpmn:outgoing>
+        <bpmn:outgoing>F_SP2_gwPath_SP2_gwFailM</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:userTask id="SP2_tReview" name="Review report (assigned reviewer)">
+        <bpmn:documentation>Reviewer from the DMN table: graphic designer for declared deviations from design, project manager for scope changes.
+Done when: report accepted, or returned with a written reason.</bpmn:documentation>
+        <bpmn:incoming>F_SP2_gwPath_SP2_tReview</bpmn:incoming>
+        <bpmn:outgoing>F_SP2_tReview_SP2_gwRevOk</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:exclusiveGateway id="SP2_gwRevOk" name="Report accepted?">
+        <bpmn:incoming>F_SP2_tReview_SP2_gwRevOk</bpmn:incoming>
+        <bpmn:outgoing>F_SP2_gwRevOk_SP2_gwPassM</bpmn:outgoing>
+        <bpmn:outgoing>F_SP2_gwRevOk_SP2_gwFailM</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:exclusiveGateway id="SP2_gwPassM" name="Report verification passing">
+        <bpmn:incoming>F_SP2_gwPath_SP2_gwPassM</bpmn:incoming>
+        <bpmn:incoming>F_SP2_gwRevOk_SP2_gwPassM</bpmn:incoming>
+        <bpmn:outgoing>F_SP2_gwPassM_SP2_ePass</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:endEvent id="SP2_ePass" name="Report verification passed">
+        <bpmn:incoming>F_SP2_gwPassM_SP2_ePass</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:exclusiveGateway id="SP2_gwFailM" name="Report verification failing">
+        <bpmn:incoming>F_SP2_gwPath_SP2_gwFailM</bpmn:incoming>
+        <bpmn:incoming>F_SP2_gwRevOk_SP2_gwFailM</bpmn:incoming>
+        <bpmn:outgoing>F_SP2_gwFailM_SP2_eFail</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:endEvent id="SP2_eFail" name="Report verification failed">
+        <bpmn:incoming>F_SP2_gwFailM_SP2_eFail</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="F_SP2_start_SP2_sChecks" sourceRef="SP2_start" targetRef="SP2_sChecks" />
+      <bpmn:sequenceFlow id="F_SP2_sChecks_SP2_bRule" sourceRef="SP2_sChecks" targetRef="SP2_bRule" />
+      <bpmn:sequenceFlow id="F_SP2_bRule_SP2_gwPath" sourceRef="SP2_bRule" targetRef="SP2_gwPath" />
+      <bpmn:sequenceFlow id="F_SP2_gwPath_SP2_gwPassM" name="Auto-accept" sourceRef="SP2_gwPath" targetRef="SP2_gwPassM" />
+      <bpmn:sequenceFlow id="F_SP2_gwPath_SP2_tReview" name="Manual review" sourceRef="SP2_gwPath" targetRef="SP2_tReview" />
+      <bpmn:sequenceFlow id="F_SP2_gwPath_SP2_gwFailM" name="Return to developer" sourceRef="SP2_gwPath" targetRef="SP2_gwFailM" />
+      <bpmn:sequenceFlow id="F_SP2_tReview_SP2_gwRevOk" sourceRef="SP2_tReview" targetRef="SP2_gwRevOk" />
+      <bpmn:sequenceFlow id="F_SP2_gwRevOk_SP2_gwPassM" name="Yes" sourceRef="SP2_gwRevOk" targetRef="SP2_gwPassM" />
+      <bpmn:sequenceFlow id="F_SP2_gwRevOk_SP2_gwFailM" name="No" sourceRef="SP2_gwRevOk" targetRef="SP2_gwFailM" />
+      <bpmn:sequenceFlow id="F_SP2_gwPassM_SP2_ePass" sourceRef="SP2_gwPassM" targetRef="SP2_ePass" />
+      <bpmn:sequenceFlow id="F_SP2_gwFailM_SP2_eFail" sourceRef="SP2_gwFailM" targetRef="SP2_eFail" />
+    </bpmn:subProcess>
+    <bpmn:inclusiveGateway id="gwWho" name="Which components have bugs?">
+      <bpmn:incoming>F_gwBugs_gwWho</bpmn:incoming>
+      <bpmn:outgoing>F_gwWho_tFixBE</bpmn:outgoing>
+      <bpmn:outgoing>F_gwWho_tFixFE</bpmn:outgoing>
+    </bpmn:inclusiveGateway>
+    <bpmn:userTask id="tFixBE" name="Fix backend bugs">
+      <bpmn:documentation>Done when: all backend bugs in Jira are resolved.</bpmn:documentation>
+      <bpmn:incoming>F_gwWho_tFixBE</bpmn:incoming>
+      <bpmn:outgoing>F_tFixBE_gwJoinB</bpmn:outgoing>
+      <bpmn:property id="P_tFixBE" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="DIA_tFixBE_DS_jira4">
+        <bpmn:sourceRef>DS_jira4</bpmn:sourceRef>
+        <bpmn:targetRef>P_tFixBE</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:userTask>
+    <bpmn:userTask id="tFixFE" name="Fix frontend bugs">
+      <bpmn:documentation>Done when: all frontend bugs in Jira are resolved.</bpmn:documentation>
+      <bpmn:incoming>F_gwWho_tFixFE</bpmn:incoming>
+      <bpmn:outgoing>F_tFixFE_gwJoinB</bpmn:outgoing>
+      <bpmn:property id="P_tFixFE" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="DIA_tFixFE_DS_jira4">
+        <bpmn:sourceRef>DS_jira4</bpmn:sourceRef>
+        <bpmn:targetRef>P_tFixFE</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="gwRS" name="Responsivity and SEO to implement">
+      <bpmn:incoming>F_gwG2_gwRS</bpmn:incoming>
+      <bpmn:incoming>F_gwSplitC_gwRS</bpmn:incoming>
+      <bpmn:outgoing>F_gwRS_tRespSeo</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:dataObjectReference id="DO_static" name="Static version report [submitted]" dataObjectRef="DO_static_obj">
+      <bpmn:documentation>Form: pages coded, shared components, pull request link, preview URL, declared deviations from design, scope changes.</bpmn:documentation>
+    </bpmn:dataObjectReference>
+    <bpmn:dataObject id="DO_static_obj" />
+    <bpmn:userTask id="tCode" name="Code static version and submit report">
+      <bpmn:documentation>Start: validated handover (or failed report verification / client comments in Jira on repeat).
+Done when: the static version report is submitted; the preview is deployed automatically by CI.</bpmn:documentation>
+      <bpmn:incoming>F_gwStatic_tCode</bpmn:incoming>
+      <bpmn:outgoing>F_tCode_SP1</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_tCode_DO_static">
+        <bpmn:targetRef>DO_static</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:userTask>
+    <bpmn:userTask id="tRespSeo" name="Implement responsivity and SEO and submit report">
+      <bpmn:documentation>Work: layouts for all widths between breakpoints (rules come from the handover), meta tags, headings, alt texts, sitemap.xml, robots.txt.
+Done when: the responsivity and SEO report is submitted.</bpmn:documentation>
+      <bpmn:incoming>F_gwRS_tRespSeo</bpmn:incoming>
+      <bpmn:outgoing>F_tRespSeo_SP2</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_tRespSeo_DO_rs">
+        <bpmn:targetRef>DO_rs</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:userTask>
+    <bpmn:parallelGateway id="gwSplitC" name="Start frontend and backend parallel work">
+      <bpmn:incoming>F_gwPreviewOk_gwSplitC</bpmn:incoming>
+      <bpmn:outgoing>F_gwSplitC_gwApiM</bpmn:outgoing>
+      <bpmn:outgoing>F_gwSplitC_gwRS</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:serviceTask id="sJira1" name="Create Jira tasks from client comments">
+      <bpmn:documentation>Automatic: every portal comment becomes a Jira task for the frontend developer (no manual rewriting).</bpmn:documentation>
+      <bpmn:incoming>F_gwPreviewOk_sJira1</bpmn:incoming>
+      <bpmn:outgoing>F_sJira1_gwStatic</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_sJira1_DS_jira1">
+        <bpmn:targetRef>DS_jira1</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="gwPreviewOk" name="Preview approved?">
+      <bpmn:incoming>F_tRecvFeedback_gwPreviewOk</bpmn:incoming>
+      <bpmn:outgoing>F_gwPreviewOk_gwSplitC</bpmn:outgoing>
+      <bpmn:outgoing>F_gwPreviewOk_sJira1</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="eRem1" name="Reminder sent">
+      <bpmn:incoming>F_sRem1_eRem1</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="sRem1" name="Send automatic reminder">
+      <bpmn:documentation>Automatic e-mail from the portal; waiting for the feedback continues.</bpmn:documentation>
+      <bpmn:incoming>F_bTimer1_sRem1</bpmn:incoming>
+      <bpmn:outgoing>F_sRem1_eRem1</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:receiveTask id="tRecvFeedback" name="Receive client feedback via portal">
+      <bpmn:documentation>Client approves or comments directly on the preview (comments are pinned to page elements).
+Done when: approval or comments are submitted in the portal.</bpmn:documentation>
+      <bpmn:incoming>F_sPublish_tRecvFeedback</bpmn:incoming>
+      <bpmn:outgoing>F_tRecvFeedback_gwPreviewOk</bpmn:outgoing>
+      <bpmn:property id="P_tRecvFeedback" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="DIA_tRecvFeedback_DS_portal2">
+        <bpmn:sourceRef>DS_portal2</bpmn:sourceRef>
+        <bpmn:targetRef>P_tRecvFeedback</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:receiveTask>
+    <bpmn:serviceTask id="sPublish" name="Publish preview to client portal">
+      <bpmn:documentation>Automatic: the preview URL and a short list of what to check are published in the portal; the client is notified. Contractual response time: 3 working days.</bpmn:documentation>
+      <bpmn:incoming>F_gwG1_sPublish</bpmn:incoming>
+      <bpmn:outgoing>F_sPublish_tRecvFeedback</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="gwG1" name="Report passed?">
+      <bpmn:incoming>F_SP1_gwG1</bpmn:incoming>
+      <bpmn:outgoing>F_gwG1_sPublish</bpmn:outgoing>
+      <bpmn:outgoing>F_gwG1_gwStatic</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:parallelGateway id="gwJoinA" name="Handover and content ready">
+      <bpmn:incoming>F_gwContentM_gwJoinA</bpmn:incoming>
+      <bpmn:incoming>F_gwReady_gwJoinA</bpmn:incoming>
+      <bpmn:outgoing>F_gwJoinA_gwStatic</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:receiveTask id="tRecvContent" name="Receive missing content from client">
+      <bpmn:documentation>The portal form cannot be submitted without the required fields (validation on input).
+Done when: the missing content is stored in the client portal.</bpmn:documentation>
+      <bpmn:incoming>F_tReqContent_tRecvContent</bpmn:incoming>
+      <bpmn:outgoing>F_tRecvContent_gwContentM</bpmn:outgoing>
+    </bpmn:receiveTask>
+    <bpmn:sendTask id="tReqContent" name="Request missing content via client portal">
+      <bpmn:documentation>Client gets a portal form with the missing items as required fields.
+Done when: the request is sent.</bpmn:documentation>
+      <bpmn:incoming>F_gwContent_tReqContent</bpmn:incoming>
+      <bpmn:outgoing>F_tReqContent_tRecvContent</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:parallelGateway id="gwSplitA" name="Check handover in parallel">
+      <bpmn:incoming>F_start_gwSplitA</bpmn:incoming>
+      <bpmn:outgoing>F_gwSplitA_sCheck</bpmn:outgoing>
+      <bpmn:outgoing>F_gwSplitA_gwMV</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:startEvent id="start" name="Design and client requirements received">
+      <bpmn:outgoing>F_start_gwSplitA</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="gwStatic" name="Static version to implement">
+      <bpmn:incoming>F_gwJoinA_gwStatic</bpmn:incoming>
+      <bpmn:incoming>F_sJira1_gwStatic</bpmn:incoming>
+      <bpmn:incoming>F_gwG1_gwStatic</bpmn:incoming>
+      <bpmn:outgoing>F_gwStatic_tCode</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gwReady" name="Handover complete?">
+      <bpmn:incoming>F_sValidate_gwReady</bpmn:incoming>
+      <bpmn:outgoing>F_gwReady_gwJoinA</bpmn:outgoing>
+      <bpmn:outgoing>F_gwReady_tComplete</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="sValidate" name="Validate handover against checklist">
+      <bpmn:documentation>Automatic check of the design handover checklist (Definition of Ready, submitted together with the design) against the Figma file: all pages in both layouts, required states, exported assets, responsive rules.
+Done when: a validation result with the list of missing items is created.</bpmn:documentation>
+      <bpmn:incoming>F_gwMV_sValidate</bpmn:incoming>
+      <bpmn:outgoing>F_sValidate_gwReady</bpmn:outgoing>
+      <bpmn:property id="P_sValidate" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="DIA_sValidate_DS_figma2">
+        <bpmn:sourceRef>DS_figma2</bpmn:sourceRef>
+        <bpmn:targetRef>P_sValidate</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="gwMV" name="Handover to validate">
+      <bpmn:incoming>F_gwSplitA_gwMV</bpmn:incoming>
+      <bpmn:incoming>F_tComplete_gwMV</bpmn:incoming>
+      <bpmn:outgoing>F_gwMV_sValidate</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="eRemC" name="Reminder sent">
+      <bpmn:incoming>F_sRemC_eRemC</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="sCheck" name="Check client content in portal">
+      <bpmn:documentation>Automatic check of the content the client submitted with the requirements in the portal: final texts per page, images, SEO keywords.
+Done when: a list of missing content is created.</bpmn:documentation>
+      <bpmn:incoming>F_gwSplitA_sCheck</bpmn:incoming>
+      <bpmn:outgoing>F_sCheck_gwContent</bpmn:outgoing>
+      <bpmn:property id="P_sCheck" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="DIA_sCheck_DS_portal1">
+        <bpmn:sourceRef>DS_portal1</bpmn:sourceRef>
+        <bpmn:targetRef>P_sCheck</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="gwContent" name="Content complete?">
+      <bpmn:incoming>F_sCheck_gwContent</bpmn:incoming>
+      <bpmn:outgoing>F_gwContent_tReqContent</bpmn:outgoing>
+      <bpmn:outgoing>F_gwContent_gwContentM</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="gwContentM" name="Content ready">
+      <bpmn:incoming>F_gwContent_gwContentM</bpmn:incoming>
+      <bpmn:incoming>F_tRecvContent_gwContentM</bpmn:incoming>
+      <bpmn:outgoing>F_gwContentM_gwJoinA</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="sRemC" name="Send automatic reminder">
+      <bpmn:documentation>Automatic e-mail from the portal; waiting for the content continues.</bpmn:documentation>
+      <bpmn:incoming>F_bTimerC_sRemC</bpmn:incoming>
+      <bpmn:outgoing>F_sRemC_eRemC</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="tImplFE" name="Implement frontend change requests">
+      <bpmn:documentation>Done when: all frontend Jira tasks from the final comments are resolved.</bpmn:documentation>
+      <bpmn:incoming>F_gwWhoF_tImplFE</bpmn:incoming>
+      <bpmn:outgoing>F_tImplFE_gwJoinF</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="sPublishFinal" name="Publish final version to client portal">
+      <bpmn:documentation>Automatic: the tested version is published in the portal with a request for final approval.</bpmn:documentation>
+      <bpmn:incoming>F_gwBugs_sPublishFinal</bpmn:incoming>
+      <bpmn:outgoing>F_sPublishFinal_tRecvDecision</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:receiveTask id="tRecvDecision" name="Receive client decision via portal">
+      <bpmn:documentation>Done when: final approval or comments are submitted in the portal.</bpmn:documentation>
+      <bpmn:incoming>F_sPublishFinal_tRecvDecision</bpmn:incoming>
+      <bpmn:outgoing>F_tRecvDecision_gwFinalOk</bpmn:outgoing>
+      <bpmn:property id="P_tRecvDecision" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="DIA_tRecvDecision_DS_portal3">
+        <bpmn:sourceRef>DS_portal3</bpmn:sourceRef>
+        <bpmn:targetRef>P_tRecvDecision</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:receiveTask>
+    <bpmn:endEvent id="eRem2" name="Reminder sent">
+      <bpmn:incoming>F_sRem2_eRem2</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:dataStoreReference id="DS_jira2" name="Jira" dataStoreRef="Store_Jira" />
+    <bpmn:boundaryEvent id="bTimer2" name="3 working days without response" cancelActivity="false" attachedToRef="tRecvDecision">
+      <bpmn:outgoing>F_bTimer2_sRem2</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TED_bTimer2">
+        <bpmn:timeDuration>P3D</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+    <bpmn:boundaryEvent id="bTimer1" name="3 working days without response" cancelActivity="false" attachedToRef="tRecvFeedback">
+      <bpmn:outgoing>F_bTimer1_sRem1</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TED_bTimer1">
+        <bpmn:timeDuration>P3D</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+    <bpmn:boundaryEvent id="bTimerC" name="3 working days without response" cancelActivity="false" attachedToRef="tRecvContent">
+      <bpmn:outgoing>F_bTimerC_sRemC</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TED_bTimerC">
+        <bpmn:timeDuration>P3D</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+    <bpmn:sequenceFlow id="F_gwReady_tComplete" name="No" sourceRef="gwReady" targetRef="tComplete" />
+    <bpmn:sequenceFlow id="F_tComplete_gwMV" sourceRef="tComplete" targetRef="gwMV" />
+    <bpmn:sequenceFlow id="F_tCode_SP1" sourceRef="tCode" targetRef="SP1" />
+    <bpmn:sequenceFlow id="F_SP1_gwG1" sourceRef="SP1" targetRef="gwG1" />
+    <bpmn:sequenceFlow id="F_tHandOver_end" sourceRef="tHandOver" targetRef="end" />
+    <bpmn:sequenceFlow id="F_gwFinalOk_tHandOver" name="Yes" sourceRef="gwFinalOk" targetRef="tHandOver" />
+    <bpmn:sequenceFlow id="F_tImplBE_gwJoinF" sourceRef="tImplBE" targetRef="gwJoinF" />
+    <bpmn:sequenceFlow id="F_tImplFE_gwJoinF" sourceRef="tImplFE" targetRef="gwJoinF" />
+    <bpmn:sequenceFlow id="F_gwJoinF_gwRetest" sourceRef="gwJoinF" targetRef="gwRetest" />
+    <bpmn:sequenceFlow id="F_gwWhoF_tImplBE" name="Backend changes" sourceRef="gwWhoF" targetRef="tImplBE" />
+    <bpmn:sequenceFlow id="F_sJira2_gwWhoF" sourceRef="sJira2" targetRef="gwWhoF" />
+    <bpmn:sequenceFlow id="F_gwWhoF_tImplFE" name="Frontend changes" sourceRef="gwWhoF" targetRef="tImplFE" />
+    <bpmn:sequenceFlow id="F_gwFinalOk_sJira2" name="No" sourceRef="gwFinalOk" targetRef="sJira2" />
+    <bpmn:sequenceFlow id="F_tRecvDecision_gwFinalOk" sourceRef="tRecvDecision" targetRef="gwFinalOk" />
+    <bpmn:sequenceFlow id="F_bTimer2_sRem2" sourceRef="bTimer2" targetRef="sRem2" />
+    <bpmn:sequenceFlow id="F_sRem2_eRem2" sourceRef="sRem2" targetRef="eRem2" />
+    <bpmn:sequenceFlow id="F_gwJoinB_gwRetest" sourceRef="gwJoinB" targetRef="gwRetest" />
+    <bpmn:sequenceFlow id="F_gwRetest_gwTest" sourceRef="gwRetest" targetRef="gwTest" />
+    <bpmn:sequenceFlow id="F_tFixBE_gwJoinB" sourceRef="tFixBE" targetRef="gwJoinB" />
+    <bpmn:sequenceFlow id="F_tFixFE_gwJoinB" sourceRef="tFixFE" targetRef="gwJoinB" />
+    <bpmn:sequenceFlow id="F_tTest_gwBugs" sourceRef="tTest" targetRef="gwBugs" />
+    <bpmn:sequenceFlow id="F_gwBugs_sPublishFinal" name="No" sourceRef="gwBugs" targetRef="sPublishFinal" />
+    <bpmn:sequenceFlow id="F_gwBugs_gwWho" name="Yes" sourceRef="gwBugs" targetRef="gwWho" />
+    <bpmn:sequenceFlow id="F_gwTest_tTest" sourceRef="gwTest" targetRef="tTest" />
+    <bpmn:sequenceFlow id="F_gwG3_gwTest" name="Yes" sourceRef="gwG3" targetRef="gwTest" />
+    <bpmn:sequenceFlow id="F_SP3_gwG3" sourceRef="SP3" targetRef="gwG3" />
+    <bpmn:sequenceFlow id="F_gwG3_gwApiWork" name="No" sourceRef="gwG3" targetRef="gwApiWork" />
+    <bpmn:sequenceFlow id="F_tApi_SP3" sourceRef="tApi" targetRef="SP3" />
+    <bpmn:sequenceFlow id="F_gwApiWork_tApi" sourceRef="gwApiWork" targetRef="tApi" />
+    <bpmn:sequenceFlow id="F_gwJoinC_gwApiWork" sourceRef="gwJoinC" targetRef="gwApiWork" />
+    <bpmn:sequenceFlow id="F_gwApiOk_gwJoinC" name="Yes" sourceRef="gwApiOk" targetRef="gwJoinC" />
+    <bpmn:sequenceFlow id="F_gwG2_gwJoinC" name="Yes" sourceRef="gwG2" targetRef="gwJoinC" />
+    <bpmn:sequenceFlow id="F_gwApiOk_tFixApi" name="No" sourceRef="gwApiOk" targetRef="tFixApi" />
+    <bpmn:sequenceFlow id="F_tFixApi_gwApiM" sourceRef="tFixApi" targetRef="gwApiM" />
+    <bpmn:sequenceFlow id="F_sContract_gwApiOk" sourceRef="sContract" targetRef="gwApiOk" />
+    <bpmn:sequenceFlow id="F_gwApiM_sContract" sourceRef="gwApiM" targetRef="sContract" />
+    <bpmn:sequenceFlow id="F_gwSplitC_gwApiM" name="API verification" sourceRef="gwSplitC" targetRef="gwApiM" />
+    <bpmn:sequenceFlow id="F_SP2_gwG2" sourceRef="SP2" targetRef="gwG2" />
+    <bpmn:sequenceFlow id="F_gwG2_gwRS" name="No" sourceRef="gwG2" targetRef="gwRS" />
+    <bpmn:sequenceFlow id="F_tRespSeo_SP2" sourceRef="tRespSeo" targetRef="SP2" />
+    <bpmn:sequenceFlow id="F_gwWho_tFixBE" name="Backend bugs" sourceRef="gwWho" targetRef="tFixBE" />
+    <bpmn:sequenceFlow id="F_gwWho_tFixFE" name="Frontend bugs" sourceRef="gwWho" targetRef="tFixFE" />
+    <bpmn:sequenceFlow id="F_gwSplitC_gwRS" name="Layout and SEO" sourceRef="gwSplitC" targetRef="gwRS" />
+    <bpmn:sequenceFlow id="F_gwRS_tRespSeo" sourceRef="gwRS" targetRef="tRespSeo" />
+    <bpmn:sequenceFlow id="F_gwStatic_tCode" sourceRef="gwStatic" targetRef="tCode" />
+    <bpmn:sequenceFlow id="F_gwPreviewOk_gwSplitC" name="Yes" sourceRef="gwPreviewOk" targetRef="gwSplitC" />
+    <bpmn:sequenceFlow id="F_gwPreviewOk_sJira1" name="No" sourceRef="gwPreviewOk" targetRef="sJira1" />
+    <bpmn:sequenceFlow id="F_sJira1_gwStatic" sourceRef="sJira1" targetRef="gwStatic" />
+    <bpmn:sequenceFlow id="F_tRecvFeedback_gwPreviewOk" sourceRef="tRecvFeedback" targetRef="gwPreviewOk" />
+    <bpmn:sequenceFlow id="F_sRem1_eRem1" sourceRef="sRem1" targetRef="eRem1" />
+    <bpmn:sequenceFlow id="F_bTimer1_sRem1" sourceRef="bTimer1" targetRef="sRem1" />
+    <bpmn:sequenceFlow id="F_sPublish_tRecvFeedback" sourceRef="sPublish" targetRef="tRecvFeedback" />
+    <bpmn:sequenceFlow id="F_gwG1_sPublish" name="Yes" sourceRef="gwG1" targetRef="sPublish" />
+    <bpmn:sequenceFlow id="F_gwG1_gwStatic" name="No" sourceRef="gwG1" targetRef="gwStatic" />
+    <bpmn:sequenceFlow id="F_gwContentM_gwJoinA" sourceRef="gwContentM" targetRef="gwJoinA" />
+    <bpmn:sequenceFlow id="F_gwReady_gwJoinA" name="Yes" sourceRef="gwReady" targetRef="gwJoinA" />
+    <bpmn:sequenceFlow id="F_gwJoinA_gwStatic" sourceRef="gwJoinA" targetRef="gwStatic" />
+    <bpmn:sequenceFlow id="F_tReqContent_tRecvContent" sourceRef="tReqContent" targetRef="tRecvContent" />
+    <bpmn:sequenceFlow id="F_tRecvContent_gwContentM" sourceRef="tRecvContent" targetRef="gwContentM" />
+    <bpmn:sequenceFlow id="F_gwContent_tReqContent" name="No" sourceRef="gwContent" targetRef="tReqContent" />
+    <bpmn:sequenceFlow id="F_start_gwSplitA" sourceRef="start" targetRef="gwSplitA" />
+    <bpmn:sequenceFlow id="F_gwSplitA_sCheck" name="Client content" sourceRef="gwSplitA" targetRef="sCheck" />
+    <bpmn:sequenceFlow id="F_gwSplitA_gwMV" name="Design handover" sourceRef="gwSplitA" targetRef="gwMV" />
+    <bpmn:sequenceFlow id="F_sValidate_gwReady" sourceRef="sValidate" targetRef="gwReady" />
+    <bpmn:sequenceFlow id="F_gwMV_sValidate" sourceRef="gwMV" targetRef="sValidate" />
+    <bpmn:sequenceFlow id="F_sRemC_eRemC" sourceRef="sRemC" targetRef="eRemC" />
+    <bpmn:sequenceFlow id="F_sCheck_gwContent" sourceRef="sCheck" targetRef="gwContent" />
+    <bpmn:sequenceFlow id="F_gwContent_gwContentM" name="Yes" sourceRef="gwContent" targetRef="gwContentM" />
+    <bpmn:sequenceFlow id="F_bTimerC_sRemC" sourceRef="bTimerC" targetRef="sRemC" />
+    <bpmn:sequenceFlow id="F_sPublishFinal_tRecvDecision" sourceRef="sPublishFinal" targetRef="tRecvDecision" />
+  </bpmn:process>
+  <bpmn:dataStore id="Store_Figma" name="Figma" />
+  <bpmn:dataStore id="Store_Portal" name="Client portal" />
+  <bpmn:dataStore id="Store_Jira" name="Jira" />
+  <bpmn:dataStore id="Store_Swagger" name="Swagger (API contract)" />
+  <bpmndi:BPMNDiagram id="Diagram_Main">
+    <bpmndi:BPMNPlane id="Plane_Main" bpmnElement="Collaboration_1">
+      <bpmndi:BPMNShape id="Client_di" bpmnElement="Client" isHorizontal="true">
+        <dc:Bounds x="160" y="40" width="6250" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Company_di" bpmnElement="Company" isHorizontal="true">
+        <dc:Bounds x="160" y="260" width="6250" height="1250" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_TEST_di" bpmnElement="Lane_TEST" isHorizontal="true">
+        <dc:Bounds x="190" y="1250" width="6220" height="260" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_BE_di" bpmnElement="Lane_BE" isHorizontal="true">
+        <dc:Bounds x="190" y="1000" width="6220" height="250" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_DES_di" bpmnElement="Lane_DES" isHorizontal="true">
+        <dc:Bounds x="190" y="780" width="6220" height="220" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_FE_di" bpmnElement="Lane_FE" isHorizontal="true">
+        <dc:Bounds x="190" y="530" width="6220" height="250" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_PM_di" bpmnElement="Lane_PM" isHorizontal="true">
+        <dc:Bounds x="190" y="260" width="6220" height="270" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DS_portal1_di" bpmnElement="DS_portal1">
+        <dc:Bounds x="505" y="435" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="470" y="488" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="tComplete_di" bpmnElement="tComplete">
+        <dc:Bounds x="610" y="860" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DS_portal2_di" bpmnElement="DS_portal2">
+        <dc:Bounds x="2285" y="405" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2250" y="458" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DS_jira1_di" bpmnElement="DS_jira1">
+        <dc:Bounds x="2935" y="400" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2900" y="453" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DS_swagger_di" bpmnElement="DS_swagger">
+        <dc:Bounds x="2975" y="1150" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2940" y="1128" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DS_jira4_di" bpmnElement="DS_jira4">
+        <dc:Bounds x="4825" y="1035" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4790" y="1015" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DS_portal3_di" bpmnElement="DS_portal3">
+        <dc:Bounds x="5155" y="435" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5120" y="488" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DS_jira3_di" bpmnElement="DS_jira3">
+        <dc:Bounds x="4625" y="1403" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4590" y="1456" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DS_figma2_di" bpmnElement="DS_figma2">
+        <dc:Bounds x="505" y="680" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="470" y="733" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DO_api_di" bpmnElement="DO_api">
+        <dc:Bounds x="4062" y="400" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4117" y="386" width="105" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DO_rs_di" bpmnElement="DO_rs">
+        <dc:Bounds x="3312" y="400" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3341" y="386" width="168" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end_di" bpmnElement="end">
+        <dc:Bounds x="6282" y="302" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6258" y="344" width="84" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="tHandOver_di" bpmnElement="tHandOver">
+        <dc:Bounds x="6100" y="280" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gwJoinF_di" bpmnElement="gwJoinF">
+        <dc:Bounds x="6185" y="1045" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6238" y="1057" width="110" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="tImplBE_di" bpmnElement="tImplBE">
+        <dc:Bounds x="6010" y="1030" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gwWhoF_di" bpmnElement="gwWhoF">
+        <dc:Bounds x="5825" y="575" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5715" y="586" width="110" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sJira2_di" bpmnElement="sJira2">
+        <dc:Bounds x="5800" y="385" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gwFinalOk_di" bpmnElement="gwFinalOk" isMarkerVisible="true">
+        <dc:Bounds x="5675" y="295" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5640" y="275" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sRem2_di" bpmnElement="sRem2">
+        <dc:Bounds x="5500" y="405" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gwRetest_di" bpmnElement="gwRetest" isMarkerVisible="true">
+        <dc:Bounds x="5375" y="1395" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5340" y="1363" width="120" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gwJoinB_di" bpmnElement="gwJoinB">
+        <dc:Bounds x="5225" y="1395" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5195" y="1450" width="110" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gwBugs_di" bpmnElement="gwBugs" isMarkerVisible="true">
+        <dc:Bounds x="4775" y="1295" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4745" y="1350" width="110" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="tTest_di" bpmnElement="tTest">
+        <dc:Bounds x="4600" y="1280" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gwTest_di" bpmnElement="gwTest" isMarkerVisible="true">
+        <dc:Bounds x="4475" y="1295" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4355" y="1313" width="110" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gwG3_di" bpmnElement="gwG3" isMarkerVisible="true">
+        <dc:Bounds x="4325" y="575" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4311" y="556" width="78" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="tApi_di" bpmnElement="tApi">
+        <dc:Bounds x="4000" y="560" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gwApiWork_di" bpmnElement="gwApiWork" isMarkerVisible="true">
+        <dc:Bounds x="3875" y="575" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3840" y="543" width="120" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gwJoinC_di" bpmnElement="gwJoinC">
+        <dc:Bounds x="3725" y="575" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3690" y="554" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="tFixApi_di" bpmnElement="tFixApi">
+        <dc:Bounds x="3250" y="1135" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gwApiOk_di" bpmnElement="gwApiOk" isMarkerVisible="true">
+        <dc:Bounds x="3425" y="1045" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3478" y="1028" width="110" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sContract_di" bpmnElement="sContract">
+        <dc:Bounds x="3250" y="1030" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gwApiM_di" bpmnElement="gwApiM" isMarkerVisible="true">
+        <dc:Bounds x="3125" y="1045" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3095" y="1026" width="110" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gwG2_di" bpmnElement="gwG2" isMarkerVisible="true">
+        <dc:Bounds x="3575" y="575" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3562" y="555" width="78" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gwWho_di" bpmnElement="gwWho">
+        <dc:Bounds x="4975" y="1295" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4945" y="1350" width="110" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="tFixBE_di" bpmnElement="tFixBE">
+        <dc:Bounds x="4950" y="1030" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="tFixFE_di" bpmnElement="tFixFE">
+        <dc:Bounds x="5130" y="560" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gwRS_di" bpmnElement="gwRS" isMarkerVisible="true">
+        <dc:Bounds x="3155" y="575" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3125" y="541" width="110" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DO_static_di" bpmnElement="DO_static">
+        <dc:Bounds x="1862" y="400" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1902" y="386" width="105" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="tCode_di" bpmnElement="tCode">
+        <dc:Bounds x="1800" y="560" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="tRespSeo_di" bpmnElement="tRespSeo">
+        <dc:Bounds x="3250" y="560" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gwSplitC_di" bpmnElement="gwSplitC">
+        <dc:Bounds x="2975" y="575" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2887" y="580" width="85" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sJira1_di" bpmnElement="sJira1">
+        <dc:Bounds x="2800" y="385" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gwPreviewOk_di" bpmnElement="gwPreviewOk" isMarkerVisible="true">
+        <dc:Bounds x="2675" y="295" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2640" y="273" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="eRem1_di" bpmnElement="eRem1">
+        <dc:Bounds x="2630" y="427" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2618" y="465" width="60" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sRem1_di" bpmnElement="sRem1">
+        <dc:Bounds x="2500" y="405" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="tRecvFeedback_di" bpmnElement="tRecvFeedback">
+        <dc:Bounds x="2350" y="280" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sPublish_di" bpmnElement="sPublish">
+        <dc:Bounds x="2200" y="280" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gwG1_di" bpmnElement="gwG1" isMarkerVisible="true">
+        <dc:Bounds x="2105" y="575" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2090" y="553" width="78" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gwJoinA_di" bpmnElement="gwJoinA">
+        <dc:Bounds x="1385" y="305" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1350" y="268" width="120" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="tRecvContent_di" bpmnElement="tRecvContent">
+        <dc:Bounds x="890" y="290" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="tReqContent_di" bpmnElement="tReqContent">
+        <dc:Bounds x="740" y="290" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gwSplitA_di" bpmnElement="gwSplitA">
+        <dc:Bounds x="365" y="305" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="335" y="273" width="110" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="start_di" bpmnElement="start">
+        <dc:Bounds x="262" y="312" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="229" y="354" width="102" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gwStatic_di" bpmnElement="gwStatic" isMarkerVisible="true">
+        <dc:Bounds x="1625" y="575" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1645" y="558" width="110" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gwReady_di" bpmnElement="gwReady" isMarkerVisible="true">
+        <dc:Bounds x="635" y="575" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="605" y="556" width="110" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sValidate_di" bpmnElement="sValidate">
+        <dc:Bounds x="480" y="560" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gwMV_di" bpmnElement="gwMV" isMarkerVisible="true">
+        <dc:Bounds x="365" y="575" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="252" y="593" width="110" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="eRemC_di" bpmnElement="eRemC">
+        <dc:Bounds x="1140" y="427" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1128" y="465" width="60" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sCheck_di" bpmnElement="sCheck">
+        <dc:Bounds x="480" y="290" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gwContent_di" bpmnElement="gwContent" isMarkerVisible="true">
+        <dc:Bounds x="635" y="305" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="605" y="286" width="110" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gwContentM_di" bpmnElement="gwContentM" isMarkerVisible="true">
+        <dc:Bounds x="1235" y="305" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1210" y="283" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sRemC_di" bpmnElement="sRemC">
+        <dc:Bounds x="1010" y="405" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="tImplFE_di" bpmnElement="tImplFE">
+        <dc:Bounds x="6050" y="560" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sPublishFinal_di" bpmnElement="sPublishFinal">
+        <dc:Bounds x="5040" y="280" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="tRecvDecision_di" bpmnElement="tRecvDecision">
+        <dc:Bounds x="5270" y="280" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="eRem2_di" bpmnElement="eRem2">
+        <dc:Bounds x="5642" y="427" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5630" y="470" width="60" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DS_jira2_di" bpmnElement="DS_jira2">
+        <dc:Bounds x="6015" y="400" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5980" y="453" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP1_di" bpmnElement="SP1" isExpanded="false">
+        <dc:Bounds x="1960" y="560" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP3_di" bpmnElement="SP3" isExpanded="false">
+        <dc:Bounds x="4150" y="560" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP2_di" bpmnElement="SP2" isExpanded="false">
+        <dc:Bounds x="3400" y="560" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bTimer2_di" bpmnElement="bTimer2">
+        <dc:Bounds x="5327" y="342" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5350" y="406" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bTimer1_di" bpmnElement="bTimer1">
+        <dc:Bounds x="2407" y="342" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2375" y="456" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bTimerC_di" bpmnElement="bTimerC">
+        <dc:Bounds x="947" y="352" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="855" y="392" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F_gwReady_tComplete_di" bpmnElement="F_gwReady_tComplete">
+        <di:waypoint x="660" y="625" />
+        <di:waypoint x="660" y="860" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="667" y="635" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_tComplete_gwMV_di" bpmnElement="F_tComplete_gwMV">
+        <di:waypoint x="610" y="900" />
+        <di:waypoint x="390" y="900" />
+        <di:waypoint x="390" y="625" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_tCode_SP1_di" bpmnElement="F_tCode_SP1">
+        <di:waypoint x="1900" y="600" />
+        <di:waypoint x="1960" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP1_gwG1_di" bpmnElement="F_SP1_gwG1">
+        <di:waypoint x="2060" y="600" />
+        <di:waypoint x="2105" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_tHandOver_end_di" bpmnElement="F_tHandOver_end">
+        <di:waypoint x="6200" y="320" />
+        <di:waypoint x="6282" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwFinalOk_tHandOver_di" bpmnElement="F_gwFinalOk_tHandOver">
+        <di:waypoint x="5725" y="320" />
+        <di:waypoint x="6100" y="320" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5731" y="302" width="27" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_tImplBE_gwJoinF_di" bpmnElement="F_tImplBE_gwJoinF">
+        <di:waypoint x="6110" y="1070" />
+        <di:waypoint x="6185" y="1070" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_tImplFE_gwJoinF_di" bpmnElement="F_tImplFE_gwJoinF">
+        <di:waypoint x="6150" y="600" />
+        <di:waypoint x="6210" y="600" />
+        <di:waypoint x="6210" y="1045" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwJoinF_gwRetest_di" bpmnElement="F_gwJoinF_gwRetest">
+        <di:waypoint x="6210" y="1095" />
+        <di:waypoint x="6210" y="1420" />
+        <di:waypoint x="5425" y="1420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwWhoF_tImplBE_di" bpmnElement="F_gwWhoF_tImplBE">
+        <di:waypoint x="5850" y="625" />
+        <di:waypoint x="5850" y="1070" />
+        <di:waypoint x="6010" y="1070" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5846" y="693" width="111" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_sJira2_gwWhoF_di" bpmnElement="F_sJira2_gwWhoF">
+        <di:waypoint x="5850" y="465" />
+        <di:waypoint x="5850" y="575" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwWhoF_tImplFE_di" bpmnElement="F_gwWhoF_tImplFE">
+        <di:waypoint x="5875" y="600" />
+        <di:waypoint x="6050" y="600" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5879" y="581" width="118" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwFinalOk_sJira2_di" bpmnElement="F_gwFinalOk_sJira2">
+        <di:waypoint x="5700" y="345" />
+        <di:waypoint x="5700" y="425" />
+        <di:waypoint x="5800" y="425" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5705" y="367" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_tRecvDecision_gwFinalOk_di" bpmnElement="F_tRecvDecision_gwFinalOk">
+        <di:waypoint x="5370" y="320" />
+        <di:waypoint x="5675" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_bTimer2_sRem2_di" bpmnElement="F_bTimer2_sRem2">
+        <di:waypoint x="5345" y="378" />
+        <di:waypoint x="5345" y="445" />
+        <di:waypoint x="5500" y="445" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_sRem2_eRem2_di" bpmnElement="F_sRem2_eRem2">
+        <di:waypoint x="5600" y="445" />
+        <di:waypoint x="5642" y="445" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwJoinB_gwRetest_di" bpmnElement="F_gwJoinB_gwRetest">
+        <di:waypoint x="5275" y="1420" />
+        <di:waypoint x="5375" y="1420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwRetest_gwTest_di" bpmnElement="F_gwRetest_gwTest">
+        <di:waypoint x="5400" y="1445" />
+        <di:waypoint x="5400" y="1490" />
+        <di:waypoint x="4500" y="1490" />
+        <di:waypoint x="4500" y="1345" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_tFixBE_gwJoinB_di" bpmnElement="F_tFixBE_gwJoinB">
+        <di:waypoint x="4950" y="1070" />
+        <di:waypoint x="4920" y="1070" />
+        <di:waypoint x="4920" y="1420" />
+        <di:waypoint x="5225" y="1420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_tFixFE_gwJoinB_di" bpmnElement="F_tFixFE_gwJoinB">
+        <di:waypoint x="5230" y="600" />
+        <di:waypoint x="5250" y="600" />
+        <di:waypoint x="5250" y="1395" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_tTest_gwBugs_di" bpmnElement="F_tTest_gwBugs">
+        <di:waypoint x="4700" y="1320" />
+        <di:waypoint x="4775" y="1320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwBugs_sPublishFinal_di" bpmnElement="F_gwBugs_sPublishFinal">
+        <di:waypoint x="4800" y="1295" />
+        <di:waypoint x="4800" y="320" />
+        <di:waypoint x="5040" y="320" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4805" y="1273" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwBugs_gwWho_di" bpmnElement="F_gwBugs_gwWho">
+        <di:waypoint x="4825" y="1320" />
+        <di:waypoint x="4975" y="1320" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4836" y="1300" width="27" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwTest_tTest_di" bpmnElement="F_gwTest_tTest">
+        <di:waypoint x="4525" y="1320" />
+        <di:waypoint x="4600" y="1320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwG3_gwTest_di" bpmnElement="F_gwG3_gwTest">
+        <di:waypoint x="4375" y="600" />
+        <di:waypoint x="4500" y="600" />
+        <di:waypoint x="4500" y="1295" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4426" y="580" width="27" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP3_gwG3_di" bpmnElement="F_SP3_gwG3">
+        <di:waypoint x="4250" y="600" />
+        <di:waypoint x="4325" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwG3_gwApiWork_di" bpmnElement="F_gwG3_gwApiWork">
+        <di:waypoint x="4350" y="625" />
+        <di:waypoint x="4350" y="690" />
+        <di:waypoint x="3900" y="690" />
+        <di:waypoint x="3900" y="625" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4355" y="643" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_tApi_SP3_di" bpmnElement="F_tApi_SP3">
+        <di:waypoint x="4100" y="600" />
+        <di:waypoint x="4150" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwApiWork_tApi_di" bpmnElement="F_gwApiWork_tApi">
+        <di:waypoint x="3925" y="600" />
+        <di:waypoint x="4000" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwJoinC_gwApiWork_di" bpmnElement="F_gwJoinC_gwApiWork">
+        <di:waypoint x="3775" y="600" />
+        <di:waypoint x="3875" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwApiOk_gwJoinC_di" bpmnElement="F_gwApiOk_gwJoinC">
+        <di:waypoint x="3475" y="1070" />
+        <di:waypoint x="3750" y="1070" />
+        <di:waypoint x="3750" y="625" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3483" y="1050" width="27" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwG2_gwJoinC_di" bpmnElement="F_gwG2_gwJoinC">
+        <di:waypoint x="3625" y="600" />
+        <di:waypoint x="3725" y="600" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3646" y="580" width="27" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwApiOk_tFixApi_di" bpmnElement="F_gwApiOk_tFixApi">
+        <di:waypoint x="3450" y="1095" />
+        <di:waypoint x="3450" y="1175" />
+        <di:waypoint x="3350" y="1175" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3457" y="1101" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_tFixApi_gwApiM_di" bpmnElement="F_tFixApi_gwApiM">
+        <di:waypoint x="3250" y="1175" />
+        <di:waypoint x="3150" y="1175" />
+        <di:waypoint x="3150" y="1095" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_sContract_gwApiOk_di" bpmnElement="F_sContract_gwApiOk">
+        <di:waypoint x="3350" y="1070" />
+        <di:waypoint x="3425" y="1070" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwApiM_sContract_di" bpmnElement="F_gwApiM_sContract">
+        <di:waypoint x="3175" y="1070" />
+        <di:waypoint x="3250" y="1070" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwSplitC_gwApiM_di" bpmnElement="F_gwSplitC_gwApiM">
+        <di:waypoint x="3000" y="625" />
+        <di:waypoint x="3000" y="1070" />
+        <di:waypoint x="3125" y="1070" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2986" y="693" width="118" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP2_gwG2_di" bpmnElement="F_SP2_gwG2">
+        <di:waypoint x="3500" y="600" />
+        <di:waypoint x="3575" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwG2_gwRS_di" bpmnElement="F_gwG2_gwRS">
+        <di:waypoint x="3600" y="625" />
+        <di:waypoint x="3600" y="690" />
+        <di:waypoint x="3180" y="690" />
+        <di:waypoint x="3180" y="625" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3607" y="643" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_tRespSeo_SP2_di" bpmnElement="F_tRespSeo_SP2">
+        <di:waypoint x="3350" y="600" />
+        <di:waypoint x="3400" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwWho_tFixBE_di" bpmnElement="F_gwWho_tFixBE">
+        <di:waypoint x="5000" y="1295" />
+        <di:waypoint x="5000" y="1110" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4995" y="1183" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwWho_tFixFE_di" bpmnElement="F_gwWho_tFixFE">
+        <di:waypoint x="5025" y="1320" />
+        <di:waypoint x="5180" y="1320" />
+        <di:waypoint x="5180" y="640" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5091" y="1329" width="97" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwSplitC_gwRS_di" bpmnElement="F_gwSplitC_gwRS">
+        <di:waypoint x="3025" y="600" />
+        <di:waypoint x="3155" y="600" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3028" y="610" width="104" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwRS_tRespSeo_di" bpmnElement="F_gwRS_tRespSeo">
+        <di:waypoint x="3205" y="600" />
+        <di:waypoint x="3250" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwStatic_tCode_di" bpmnElement="F_gwStatic_tCode">
+        <di:waypoint x="1675" y="600" />
+        <di:waypoint x="1800" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwPreviewOk_gwSplitC_di" bpmnElement="F_gwPreviewOk_gwSplitC">
+        <di:waypoint x="2725" y="320" />
+        <di:waypoint x="3000" y="320" />
+        <di:waypoint x="3000" y="575" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2733" y="300" width="27" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwPreviewOk_sJira1_di" bpmnElement="F_gwPreviewOk_sJira1">
+        <di:waypoint x="2700" y="345" />
+        <di:waypoint x="2700" y="425" />
+        <di:waypoint x="2800" y="425" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2707" y="351" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_sJira1_gwStatic_di" bpmnElement="F_sJira1_gwStatic">
+        <di:waypoint x="2850" y="465" />
+        <di:waypoint x="2850" y="500" />
+        <di:waypoint x="1650" y="500" />
+        <di:waypoint x="1650" y="575" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_tRecvFeedback_gwPreviewOk_di" bpmnElement="F_tRecvFeedback_gwPreviewOk">
+        <di:waypoint x="2450" y="320" />
+        <di:waypoint x="2675" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_sRem1_eRem1_di" bpmnElement="F_sRem1_eRem1">
+        <di:waypoint x="2600" y="445" />
+        <di:waypoint x="2630" y="445" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_bTimer1_sRem1_di" bpmnElement="F_bTimer1_sRem1">
+        <di:waypoint x="2425" y="378" />
+        <di:waypoint x="2425" y="445" />
+        <di:waypoint x="2500" y="445" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_sPublish_tRecvFeedback_di" bpmnElement="F_sPublish_tRecvFeedback">
+        <di:waypoint x="2300" y="320" />
+        <di:waypoint x="2350" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwG1_sPublish_di" bpmnElement="F_gwG1_sPublish">
+        <di:waypoint x="2155" y="600" />
+        <di:waypoint x="2250" y="600" />
+        <di:waypoint x="2250" y="360" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2158" y="580" width="27" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwG1_gwStatic_di" bpmnElement="F_gwG1_gwStatic">
+        <di:waypoint x="2130" y="625" />
+        <di:waypoint x="2130" y="690" />
+        <di:waypoint x="1650" y="690" />
+        <di:waypoint x="1650" y="625" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2137" y="631" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwContentM_gwJoinA_di" bpmnElement="F_gwContentM_gwJoinA">
+        <di:waypoint x="1285" y="330" />
+        <di:waypoint x="1385" y="330" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwReady_gwJoinA_di" bpmnElement="F_gwReady_gwJoinA">
+        <di:waypoint x="685" y="600" />
+        <di:waypoint x="1410" y="600" />
+        <di:waypoint x="1410" y="355" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="693" y="580" width="27" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwJoinA_gwStatic_di" bpmnElement="F_gwJoinA_gwStatic">
+        <di:waypoint x="1435" y="330" />
+        <di:waypoint x="1540" y="330" />
+        <di:waypoint x="1540" y="600" />
+        <di:waypoint x="1625" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_tReqContent_tRecvContent_di" bpmnElement="F_tReqContent_tRecvContent">
+        <di:waypoint x="840" y="330" />
+        <di:waypoint x="890" y="330" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_tRecvContent_gwContentM_di" bpmnElement="F_tRecvContent_gwContentM">
+        <di:waypoint x="990" y="330" />
+        <di:waypoint x="1235" y="330" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwContent_tReqContent_di" bpmnElement="F_gwContent_tReqContent">
+        <di:waypoint x="685" y="330" />
+        <di:waypoint x="740" y="330" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="693" y="312" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_start_gwSplitA_di" bpmnElement="F_start_gwSplitA">
+        <di:waypoint x="298" y="330" />
+        <di:waypoint x="365" y="330" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwSplitA_sCheck_di" bpmnElement="F_gwSplitA_sCheck">
+        <di:waypoint x="415" y="330" />
+        <di:waypoint x="480" y="330" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="408" y="336" width="66" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwSplitA_gwMV_di" bpmnElement="F_gwSplitA_gwMV">
+        <di:waypoint x="390" y="355" />
+        <di:waypoint x="390" y="575" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="290" y="453" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_sValidate_gwReady_di" bpmnElement="F_sValidate_gwReady">
+        <di:waypoint x="580" y="600" />
+        <di:waypoint x="635" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwMV_sValidate_di" bpmnElement="F_gwMV_sValidate">
+        <di:waypoint x="415" y="600" />
+        <di:waypoint x="480" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_sRemC_eRemC_di" bpmnElement="F_sRemC_eRemC">
+        <di:waypoint x="1110" y="445" />
+        <di:waypoint x="1140" y="445" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_sCheck_gwContent_di" bpmnElement="F_sCheck_gwContent">
+        <di:waypoint x="580" y="330" />
+        <di:waypoint x="635" y="330" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_gwContent_gwContentM_di" bpmnElement="F_gwContent_gwContentM">
+        <di:waypoint x="660" y="355" />
+        <di:waypoint x="660" y="505" />
+        <di:waypoint x="1260" y="505" />
+        <di:waypoint x="1260" y="355" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="664" y="367" width="27" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_bTimerC_sRemC_di" bpmnElement="F_bTimerC_sRemC">
+        <di:waypoint x="965" y="388" />
+        <di:waypoint x="965" y="445" />
+        <di:waypoint x="1010" y="445" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_sPublishFinal_tRecvDecision_di" bpmnElement="F_sPublishFinal_tRecvDecision">
+        <di:waypoint x="5140" y="320" />
+        <di:waypoint x="5270" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M1_di" bpmnElement="M1">
+        <di:waypoint x="790" y="290" />
+        <di:waypoint x="790" y="160" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="799" y="190" width="77" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M3_di" bpmnElement="M3">
+        <di:waypoint x="1060" y="405" />
+        <di:waypoint x="1060" y="160" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1067" y="203" width="48" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M4_di" bpmnElement="M4">
+        <di:waypoint x="2250" y="280" />
+        <di:waypoint x="2250" y="160" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2255" y="210" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M6_di" bpmnElement="M6">
+        <di:waypoint x="2550" y="405" />
+        <di:waypoint x="2550" y="160" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2566" y="210" width="48" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M7_di" bpmnElement="M7">
+        <di:waypoint x="5090" y="280" />
+        <di:waypoint x="5090" y="160" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5085" y="200" width="92" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M9_di" bpmnElement="M9">
+        <di:waypoint x="5550" y="405" />
+        <di:waypoint x="5550" y="160" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5562" y="209" width="48" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M2_di" bpmnElement="M2">
+        <di:waypoint x="940" y="160" />
+        <di:waypoint x="940" y="290" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="946" y="197" width="77" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M5_di" bpmnElement="M5">
+        <di:waypoint x="2400" y="160" />
+        <di:waypoint x="2400" y="280" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2412" y="210" width="76" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M8_di" bpmnElement="M8">
+        <di:waypoint x="5320" y="160" />
+        <di:waypoint x="5320" y="280" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5331" y="206" width="76" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_sCheck_DS_portal1_di" bpmnElement="DIA_sCheck_DS_portal1">
+        <di:waypoint x="530" y="435" />
+        <di:waypoint x="530" y="370" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_tRecvFeedback_DS_portal2_di" bpmnElement="DIA_tRecvFeedback_DS_portal2">
+        <di:waypoint x="2330" y="405" />
+        <di:waypoint x="2367" y="360" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_sJira1_DS_jira1_di" bpmnElement="DOA_sJira1_DS_jira1">
+        <di:waypoint x="2900" y="425" />
+        <di:waypoint x="2935" y="425" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_sContract_DS_swagger_di" bpmnElement="DIA_sContract_DS_swagger">
+        <di:waypoint x="3025" y="1166" />
+        <di:waypoint x="3250" y="1088" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_tFixBE_DS_jira4_di" bpmnElement="DIA_tFixBE_DS_jira4">
+        <di:waypoint x="4875" y="1060" />
+        <di:waypoint x="4950" y="1060" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_tFixFE_DS_jira4_di" bpmnElement="DIA_tFixFE_DS_jira4">
+        <di:waypoint x="4868" y="1035" />
+        <di:waypoint x="5151" y="640" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_tRecvDecision_DS_portal3_di" bpmnElement="DIA_tRecvDecision_DS_portal3">
+        <di:waypoint x="5205" y="435" />
+        <di:waypoint x="5280" y="360" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_SP1_DO_static_di" bpmnElement="DIA_SP1_DO_static">
+        <di:waypoint x="1898" y="420" />
+        <di:waypoint x="1985" y="420" />
+        <di:waypoint x="1985" y="560" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_tTest_DS_jira3_di" bpmnElement="DOA_tTest_DS_jira3">
+        <di:waypoint x="4650" y="1360" />
+        <di:waypoint x="4650" y="1403" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_sValidate_DS_figma2_di" bpmnElement="DIA_sValidate_DS_figma2">
+        <di:waypoint x="530" y="680" />
+        <di:waypoint x="530" y="640" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_tApi_DO_api_di" bpmnElement="DOA_tApi_DO_api">
+        <di:waypoint x="4080" y="560" />
+        <di:waypoint x="4080" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_SP3_DO_api_di" bpmnElement="DIA_SP3_DO_api">
+        <di:waypoint x="4098" y="420" />
+        <di:waypoint x="4175" y="420" />
+        <di:waypoint x="4175" y="560" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_tRespSeo_DO_rs_di" bpmnElement="DOA_tRespSeo_DO_rs">
+        <di:waypoint x="3330" y="560" />
+        <di:waypoint x="3330" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_SP2_DO_rs_di" bpmnElement="DIA_SP2_DO_rs">
+        <di:waypoint x="3348" y="420" />
+        <di:waypoint x="3425" y="420" />
+        <di:waypoint x="3425" y="560" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_sJira2_DS_jira2_di" bpmnElement="DOA_sJira2_DS_jira2">
+        <di:waypoint x="5900" y="425" />
+        <di:waypoint x="6015" y="425" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_tCode_DO_static_di" bpmnElement="DOA_tCode_DO_static">
+        <di:waypoint x="1880" y="560" />
+        <di:waypoint x="1880" y="450" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="Diagram_SP1">
+    <bpmndi:BPMNPlane id="Plane_SP1" bpmnElement="SP1">
+      <bpmndi:BPMNShape id="SP1_start_di" bpmnElement="SP1_start">
+        <dc:Bounds x="182" y="232" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="158" y="275" width="84" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP1_sChecks_di" bpmnElement="SP1_sChecks">
+        <dc:Bounds x="330" y="210" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP1_bRule_di" bpmnElement="SP1_bRule">
+        <dc:Bounds x="510" y="210" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP1_gwPath_di" bpmnElement="SP1_gwPath" isMarkerVisible="true">
+        <dc:Bounds x="715" y="225" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="635" y="223" width="110" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP1_tReview_di" bpmnElement="SP1_tReview">
+        <dc:Bounds x="900" y="210" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP1_gwRevOk_di" bpmnElement="SP1_gwRevOk" isMarkerVisible="true">
+        <dc:Bounds x="1075" y="225" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1040" y="206" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP1_gwPassM_di" bpmnElement="SP1_gwPassM" isMarkerVisible="true">
+        <dc:Bounds x="1255" y="115" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1226" y="70" width="107" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP1_ePass_di" bpmnElement="SP1_ePass">
+        <dc:Bounds x="1442" y="122" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1407" y="164" width="106" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP1_gwFailM_di" bpmnElement="SP1_gwFailM" isMarkerVisible="true">
+        <dc:Bounds x="1075" y="445" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1056" y="500" width="89" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP1_eFail_di" bpmnElement="SP1_eFail">
+        <dc:Bounds x="1262" y="452" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1236" y="495" width="89" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F_SP1_start_SP1_sChecks_di" bpmnElement="F_SP1_start_SP1_sChecks">
+        <di:waypoint x="218" y="250" />
+        <di:waypoint x="330" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP1_sChecks_SP1_bRule_di" bpmnElement="F_SP1_sChecks_SP1_bRule">
+        <di:waypoint x="430" y="250" />
+        <di:waypoint x="510" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP1_bRule_SP1_gwPath_di" bpmnElement="F_SP1_bRule_SP1_gwPath">
+        <di:waypoint x="610" y="250" />
+        <di:waypoint x="715" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP1_gwPath_SP1_gwPassM_di" bpmnElement="F_SP1_gwPath_SP1_gwPassM">
+        <di:waypoint x="740" y="225" />
+        <di:waypoint x="740" y="140" />
+        <di:waypoint x="1255" y="140" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="697" y="121" width="83" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP1_gwPath_SP1_tReview_di" bpmnElement="F_SP1_gwPath_SP1_tReview">
+        <di:waypoint x="765" y="250" />
+        <di:waypoint x="900" y="250" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="779" y="232" width="97" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP1_gwPath_SP1_gwFailM_di" bpmnElement="F_SP1_gwPath_SP1_gwFailM">
+        <di:waypoint x="740" y="275" />
+        <di:waypoint x="740" y="470" />
+        <di:waypoint x="1075" y="470" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="725" y="323" width="139" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP1_tReview_SP1_gwRevOk_di" bpmnElement="F_SP1_tReview_SP1_gwRevOk">
+        <di:waypoint x="1000" y="250" />
+        <di:waypoint x="1075" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP1_gwRevOk_SP1_gwPassM_di" bpmnElement="F_SP1_gwRevOk_SP1_gwPassM">
+        <di:waypoint x="1125" y="250" />
+        <di:waypoint x="1280" y="250" />
+        <di:waypoint x="1280" y="165" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1146" y="233" width="27" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP1_gwRevOk_SP1_gwFailM_di" bpmnElement="F_SP1_gwRevOk_SP1_gwFailM">
+        <di:waypoint x="1100" y="275" />
+        <di:waypoint x="1100" y="445" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1105" y="293" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP1_gwPassM_SP1_ePass_di" bpmnElement="F_SP1_gwPassM_SP1_ePass">
+        <di:waypoint x="1305" y="140" />
+        <di:waypoint x="1442" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP1_gwFailM_SP1_eFail_di" bpmnElement="F_SP1_gwFailM_SP1_eFail">
+        <di:waypoint x="1125" y="470" />
+        <di:waypoint x="1262" y="470" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="Diagram_SP2">
+    <bpmndi:BPMNPlane id="Plane_SP2" bpmnElement="SP2">
+      <bpmndi:BPMNShape id="SP2_start_di" bpmnElement="SP2_start">
+        <dc:Bounds x="182" y="232" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="158" y="275" width="84" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP2_sChecks_di" bpmnElement="SP2_sChecks">
+        <dc:Bounds x="330" y="210" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP2_bRule_di" bpmnElement="SP2_bRule">
+        <dc:Bounds x="510" y="210" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP2_gwPath_di" bpmnElement="SP2_gwPath" isMarkerVisible="true">
+        <dc:Bounds x="715" y="225" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="635" y="223" width="110" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP2_tReview_di" bpmnElement="SP2_tReview">
+        <dc:Bounds x="900" y="210" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP2_gwRevOk_di" bpmnElement="SP2_gwRevOk" isMarkerVisible="true">
+        <dc:Bounds x="1075" y="225" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1040" y="206" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP2_gwPassM_di" bpmnElement="SP2_gwPassM" isMarkerVisible="true">
+        <dc:Bounds x="1255" y="115" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1226" y="70" width="107" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP2_ePass_di" bpmnElement="SP2_ePass">
+        <dc:Bounds x="1442" y="122" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1407" y="164" width="106" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP2_gwFailM_di" bpmnElement="SP2_gwFailM" isMarkerVisible="true">
+        <dc:Bounds x="1075" y="445" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1056" y="500" width="89" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP2_eFail_di" bpmnElement="SP2_eFail">
+        <dc:Bounds x="1262" y="452" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1236" y="495" width="89" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F_SP2_start_SP2_sChecks_di" bpmnElement="F_SP2_start_SP2_sChecks">
+        <di:waypoint x="218" y="250" />
+        <di:waypoint x="330" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP2_sChecks_SP2_bRule_di" bpmnElement="F_SP2_sChecks_SP2_bRule">
+        <di:waypoint x="430" y="250" />
+        <di:waypoint x="510" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP2_bRule_SP2_gwPath_di" bpmnElement="F_SP2_bRule_SP2_gwPath">
+        <di:waypoint x="610" y="250" />
+        <di:waypoint x="715" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP2_gwPath_SP2_gwPassM_di" bpmnElement="F_SP2_gwPath_SP2_gwPassM">
+        <di:waypoint x="740" y="225" />
+        <di:waypoint x="740" y="140" />
+        <di:waypoint x="1255" y="140" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="697" y="121" width="83" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP2_gwPath_SP2_tReview_di" bpmnElement="F_SP2_gwPath_SP2_tReview">
+        <di:waypoint x="765" y="250" />
+        <di:waypoint x="900" y="250" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="779" y="232" width="97" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP2_gwPath_SP2_gwFailM_di" bpmnElement="F_SP2_gwPath_SP2_gwFailM">
+        <di:waypoint x="740" y="275" />
+        <di:waypoint x="740" y="470" />
+        <di:waypoint x="1075" y="470" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="725" y="323" width="139" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP2_tReview_SP2_gwRevOk_di" bpmnElement="F_SP2_tReview_SP2_gwRevOk">
+        <di:waypoint x="1000" y="250" />
+        <di:waypoint x="1075" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP2_gwRevOk_SP2_gwPassM_di" bpmnElement="F_SP2_gwRevOk_SP2_gwPassM">
+        <di:waypoint x="1125" y="250" />
+        <di:waypoint x="1280" y="250" />
+        <di:waypoint x="1280" y="165" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1146" y="233" width="27" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP2_gwRevOk_SP2_gwFailM_di" bpmnElement="F_SP2_gwRevOk_SP2_gwFailM">
+        <di:waypoint x="1100" y="275" />
+        <di:waypoint x="1100" y="445" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1105" y="293" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP2_gwPassM_SP2_ePass_di" bpmnElement="F_SP2_gwPassM_SP2_ePass">
+        <di:waypoint x="1305" y="140" />
+        <di:waypoint x="1442" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP2_gwFailM_SP2_eFail_di" bpmnElement="F_SP2_gwFailM_SP2_eFail">
+        <di:waypoint x="1125" y="470" />
+        <di:waypoint x="1262" y="470" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="Diagram_SP3">
+    <bpmndi:BPMNPlane id="Plane_SP3" bpmnElement="SP3">
+      <bpmndi:BPMNShape id="SP3_start_di" bpmnElement="SP3_start">
+        <dc:Bounds x="182" y="232" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="158" y="275" width="84" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP3_sChecks_di" bpmnElement="SP3_sChecks">
+        <dc:Bounds x="330" y="210" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP3_bRule_di" bpmnElement="SP3_bRule">
+        <dc:Bounds x="510" y="210" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP3_gwPath_di" bpmnElement="SP3_gwPath" isMarkerVisible="true">
+        <dc:Bounds x="715" y="225" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="635" y="223" width="110" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP3_tReview_di" bpmnElement="SP3_tReview">
+        <dc:Bounds x="900" y="210" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP3_gwRevOk_di" bpmnElement="SP3_gwRevOk" isMarkerVisible="true">
+        <dc:Bounds x="1075" y="225" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1040" y="206" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP3_gwPassM_di" bpmnElement="SP3_gwPassM" isMarkerVisible="true">
+        <dc:Bounds x="1255" y="115" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1226" y="70" width="107" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP3_ePass_di" bpmnElement="SP3_ePass">
+        <dc:Bounds x="1442" y="122" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1407" y="164" width="106" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP3_gwFailM_di" bpmnElement="SP3_gwFailM" isMarkerVisible="true">
+        <dc:Bounds x="1075" y="445" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1056" y="500" width="89" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP3_eFail_di" bpmnElement="SP3_eFail">
+        <dc:Bounds x="1262" y="452" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1236" y="495" width="89" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F_SP3_start_SP3_sChecks_di" bpmnElement="F_SP3_start_SP3_sChecks">
+        <di:waypoint x="218" y="250" />
+        <di:waypoint x="330" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP3_sChecks_SP3_bRule_di" bpmnElement="F_SP3_sChecks_SP3_bRule">
+        <di:waypoint x="430" y="250" />
+        <di:waypoint x="510" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP3_bRule_SP3_gwPath_di" bpmnElement="F_SP3_bRule_SP3_gwPath">
+        <di:waypoint x="610" y="250" />
+        <di:waypoint x="715" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP3_gwPath_SP3_gwPassM_di" bpmnElement="F_SP3_gwPath_SP3_gwPassM">
+        <di:waypoint x="740" y="225" />
+        <di:waypoint x="740" y="140" />
+        <di:waypoint x="1255" y="140" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="697" y="121" width="83" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP3_gwPath_SP3_tReview_di" bpmnElement="F_SP3_gwPath_SP3_tReview">
+        <di:waypoint x="765" y="250" />
+        <di:waypoint x="900" y="250" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="779" y="232" width="97" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP3_gwPath_SP3_gwFailM_di" bpmnElement="F_SP3_gwPath_SP3_gwFailM">
+        <di:waypoint x="740" y="275" />
+        <di:waypoint x="740" y="470" />
+        <di:waypoint x="1075" y="470" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="725" y="323" width="139" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP3_tReview_SP3_gwRevOk_di" bpmnElement="F_SP3_tReview_SP3_gwRevOk">
+        <di:waypoint x="1000" y="250" />
+        <di:waypoint x="1075" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP3_gwRevOk_SP3_gwPassM_di" bpmnElement="F_SP3_gwRevOk_SP3_gwPassM">
+        <di:waypoint x="1125" y="250" />
+        <di:waypoint x="1280" y="250" />
+        <di:waypoint x="1280" y="165" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1146" y="233" width="27" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP3_gwRevOk_SP3_gwFailM_di" bpmnElement="F_SP3_gwRevOk_SP3_gwFailM">
+        <di:waypoint x="1100" y="275" />
+        <di:waypoint x="1100" y="445" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1105" y="293" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP3_gwPassM_SP3_ePass_di" bpmnElement="F_SP3_gwPassM_SP3_ePass">
+        <di:waypoint x="1305" y="140" />
+        <di:waypoint x="1442" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_SP3_gwFailM_SP3_eFail_di" bpmnElement="F_SP3_gwFailM_SP3_eFail">
+        <di:waypoint x="1125" y="470" />
+        <di:waypoint x="1262" y="470" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"
+             xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/"
+             xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/"
+             id="Definitions_ReviewPath" name="Quality gate rules" namespace="http://bpmn.io/schema/dmn">
+  <decision id="determineReviewPath" name="Determine review path">
+    <description>Called by the Business Rule Task "Determine review path" inside every "Pass quality gate" sub-process of the TO-BE model. Hit policy UNIQUE: the rules are disjoint and cover every combination of the three inputs.</description>
+    <decisionTable id="DecisionTable_ReviewPath" hitPolicy="UNIQUE">
+      <input id="Input_checks" label="Automated checks passed">
+        <inputExpression id="InputExpression_checks" typeRef="boolean">
+          <text>checksPassed</text>
+        </inputExpression>
+      </input>
+      <input id="Input_scope" label="Scope change requested">
+        <inputExpression id="InputExpression_scope" typeRef="boolean">
+          <text>scopeChange</text>
+        </inputExpression>
+      </input>
+      <input id="Input_deviation" label="Deviation from design declared">
+        <inputExpression id="InputExpression_deviation" typeRef="boolean">
+          <text>designDeviation</text>
+        </inputExpression>
+      </input>
+      <output id="Output_path" label="Review path" name="reviewPath" typeRef="string">
+        <outputValues id="OutputValues_path">
+          <text>"Return to developer","Manual review","Auto-accept"</text>
+        </outputValues>
+      </output>
+      <output id="Output_reviewer" label="Reviewer" name="reviewer" typeRef="string">
+        <outputValues id="OutputValues_reviewer">
+          <text>"None","Project manager","Graphic designer"</text>
+        </outputValues>
+      </output>
+      <rule id="Rule_1">
+        <description>A failed automated check always goes back to the developer; nobody reviews a report that does not meet the measurable criteria.</description>
+        <inputEntry id="Rule_1_checks"><text>false</text></inputEntry>
+        <inputEntry id="Rule_1_scope"><text>-</text></inputEntry>
+        <inputEntry id="Rule_1_deviation"><text>-</text></inputEntry>
+        <outputEntry id="Rule_1_path"><text>"Return to developer"</text></outputEntry>
+        <outputEntry id="Rule_1_reviewer"><text>"None"</text></outputEntry>
+      </rule>
+      <rule id="Rule_2">
+        <description>A scope change affects price and schedule, so only the project manager may approve it.</description>
+        <inputEntry id="Rule_2_checks"><text>true</text></inputEntry>
+        <inputEntry id="Rule_2_scope"><text>true</text></inputEntry>
+        <inputEntry id="Rule_2_deviation"><text>-</text></inputEntry>
+        <outputEntry id="Rule_2_path"><text>"Manual review"</text></outputEntry>
+        <outputEntry id="Rule_2_reviewer"><text>"Project manager"</text></outputEntry>
+      </rule>
+      <rule id="Rule_3">
+        <description>A declared deviation from the design is judged by the person who owns the design.</description>
+        <inputEntry id="Rule_3_checks"><text>true</text></inputEntry>
+        <inputEntry id="Rule_3_scope"><text>false</text></inputEntry>
+        <inputEntry id="Rule_3_deviation"><text>true</text></inputEntry>
+        <outputEntry id="Rule_3_path"><text>"Manual review"</text></outputEntry>
+        <outputEntry id="Rule_3_reviewer"><text>"Graphic designer"</text></outputEntry>
+      </rule>
+      <rule id="Rule_4">
+        <description>Everything measurable passed and nothing needs a human decision.</description>
+        <inputEntry id="Rule_4_checks"><text>true</text></inputEntry>
+        <inputEntry id="Rule_4_scope"><text>false</text></inputEntry>
+        <inputEntry id="Rule_4_deviation"><text>false</text></inputEntry>
+        <outputEntry id="Rule_4_path"><text>"Auto-accept"</text></outputEntry>
+        <outputEntry id="Rule_4_reviewer"><text>"None"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="DMNDiagram_ReviewPath">
+      <dmndi:DMNShape id="DMNShape_determineReviewPath" dmnElementRef="determineReviewPath">
+        <dc:Bounds height="80" width="180" x="160" y="100" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

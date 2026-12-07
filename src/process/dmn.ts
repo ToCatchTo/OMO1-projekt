@@ -1,4 +1,4 @@
-// Business Rule Task „Determine review path" (F10) – DMN tabulka, hit policy FIRST
+// Business Rule Task „Determine review path" (F10) – podle souboru models/review-path.dmn, hit policy UNIQUE
 import type { DmnResult } from '../types'
 
 export interface DmnInput {
@@ -24,9 +24,9 @@ interface DmnRule {
  */
 const DMN_RULES: DmnRule[] = [
   { id: 'R1', then: 'return', reason: 'Automatické kontroly neprošly', match: (i) => !i.checksPassed },
-  { id: 'R2', then: 'review_pm', reason: 'Report obsahuje změnu rozsahu', match: (i) => i.scopeChange },
-  { id: 'R3', then: 'review_designer', reason: 'Report obsahuje odchylky od designu', match: (i) => i.designDeviations },
-  { id: 'R4', then: 'accept', reason: 'Bez nálezů – přijato', match: () => true },
+  { id: 'R2', then: 'review_pm', reason: 'Report obsahuje změnu rozsahu', match: (i) => i.checksPassed && i.scopeChange },
+  { id: 'R3', then: 'review_designer', reason: 'Report obsahuje odchylky od designu', match: (i) => i.checksPassed && !i.scopeChange && i.designDeviations },
+  { id: 'R4', then: 'accept', reason: 'Bez nálezů – přijato', match: (i) => i.checksPassed && !i.scopeChange && !i.designDeviations },
 ]
 
 export const DMN_PATH_LABEL: Record<DmnResult['path'], string> = {
@@ -36,7 +36,10 @@ export const DMN_PATH_LABEL: Record<DmnResult['path'], string> = {
   review_pm: 'Ruční kontrola – projektový manažer',
 }
 
+/** UNIQUE: pravidla se nepřekrývají, vyhovuje vždy právě jedno */
 export function evaluateDmn(input: DmnInput): DmnResult {
-  const rule = DMN_RULES.find((r) => r.match(input))!
+  const hits = DMN_RULES.filter((r) => r.match(input))
+  if (hits.length !== 1) throw new Error(`DMN: vyhovuje ${hits.length} pravidel místo jednoho`)
+  const rule = hits[0]
   return { ruleId: rule.id, path: rule.then, reason: rule.reason }
 }

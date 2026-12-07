@@ -16,6 +16,8 @@ npm run build:single # celá aplikace v jednom index.html (dist-single/)
 - **Přepínač uživatele** vpravo nahoře nahrazuje přihlášení.
 - **Průvodce** provede jedním projektem „Demo web" od založení po předání k nasazení (10 kroků);
   ve formulářích přidá tlačítko **Vyplnit ukázkově**.
+- **Model procesu** (v navigaci): BPMN diagramy AS-IS a TO-BE a DMN tabulka, načtené přímo ze souborů
+  ve složce `src/models/`. Diagramy jdou posouvat a přibližovat, sbalené podprocesy se dají otevřít.
 - **Simulace** (ikona baňky): posun času pro urgenci (F5), shoda backendu s API kontraktem (F24/F25),
   obnovení dat.
 
@@ -32,7 +34,7 @@ Aplikace startuje bez projektů – první vytvoří PM (nebo průvodce).
 | F5 | Po 3 pracovních dnech bez odpovědi jedna urgence (Simulace → posun času) |
 | F6–F8 | FE developer → Odevzdat report (fáze statická verze / responzivita a SEO / napojení na API) |
 | F9 | Detail reportu → Výsledek kontrol |
-| F10 | DMN (R1 neprošlo → vrátit, R2 změna rozsahu → PM, R3 odchylky → designér, R4 → přijmout) |
+| F10 | DMN podle `src/models/review-path.dmn` (hit policy UNIQUE: R1 neprošlo → vrátit, R2 změna rozsahu → PM, R3 odchylky → designér, R4 → přijmout) |
 | F11, F12 | Kontrolor → Přijmout / Vrátit s odůvodněním (odůvodnění povinné) |
 | F13 | Po přijetí reportu responzivity a SEO se publikuje náhled |
 | F14 | Tester ukončí test bez chyb → publikuje se finální verze |
@@ -72,5 +74,6 @@ src/
   process/tasks.ts    „Moje úkoly" pro role
   store/db.ts         store + localStorage + simulované přihlášení + stav průvodce
   guide/              průvodce
+  models/             BPMN (AS-IS, TO-BE) a DMN soubory zobrazené na stránce Model procesu
   pages/              obrazovky podle rolí
 ```

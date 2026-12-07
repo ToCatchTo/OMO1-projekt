@@ -6,6 +6,7 @@ import { NotifyProvider } from './components/common'
 import { resumePending, runReminderScheduler } from './process/engine'
 import { useCurrentUser } from './store/db'
 import Home from './pages/Home'
+import ModelPage from './pages/Model'
 import { HandoverForm, NewProject } from './pages/Forms'
 import { PortalHome, PortalProject } from './pages/Portal'
 import { ProjectDetail, ProjectList } from './pages/Projects'
@@ -41,6 +42,7 @@ export default function App() {
             <Route path="/projects/:id/test" element={<Internal><TestPage /></Internal>} />
             <Route path="/reports/:id" element={<Internal><ReportDetail /></Internal>} />
             <Route path="/bugs" element={<Internal><MyBugs /></Internal>} />
+            <Route path="/model" element={<Internal><ModelPage /></Internal>} />
             <Route path="/portal" element={<PortalHome />} />
             <Route path="/portal/:id" element={<PortalProject />} />
             <Route path="*" element={<Alert severity="warning">Stránka neexistuje.</Alert>} />

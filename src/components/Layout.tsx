@@ -19,15 +19,18 @@ const NAV: Record<string, { to: string; label: string }[]> = {
   internal: [
     { to: '/', label: 'Moje úkoly' },
     { to: '/projects', label: 'Projekty' },
+    { to: '/model', label: 'Model procesu' },
   ],
   frontend: [
     { to: '/', label: 'Moje úkoly' },
     { to: '/projects', label: 'Projekty' },
     { to: '/bugs', label: 'Moje chyby' },
+    { to: '/model', label: 'Model procesu' },
   ],
   backend: [
     { to: '/', label: 'Moje úkoly' },
     { to: '/bugs', label: 'Moje chyby' },
+    { to: '/model', label: 'Model procesu' },
   ],
   client: [{ to: '/portal', label: 'Moje projekty' }],
 }
